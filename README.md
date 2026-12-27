@@ -4,6 +4,8 @@
 
 The first target is **Lemon Squeezy**, a payments service for software sellers. It [stops processing payments on 31 March 2027](https://docs.lemonsqueezy.com/migration) and says no extensions will be given.
 
+Live site: https://sunset-radar-lake.vercel.app
+
 This is an independent project. It is not connected to Lemon Squeezy, Stripe, LightSprint or any organisation on the list.
 
 ## What is here
