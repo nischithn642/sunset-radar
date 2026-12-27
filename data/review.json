@@ -1,0 +1,1075 @@
+{
+ "arctidedev": {
+  "class": "product",
+  "name": "Arctide",
+  "what": "ARC-01, a paid starter pack of Claude Code routines"
+ },
+ "IndieGoodies": {
+  "class": "product",
+  "name": "Indie Goodies",
+  "what": "Mac apps, including Almighty for system tweaks"
+ },
+ "Persistence-Labs": {
+  "class": "product",
+  "name": "Persistence Labs",
+  "what": "Agentic Architect, a paid rules kit for Cursor and .NET projects"
+ },
+ "quietkitapp": {
+  "class": "product",
+  "name": "Quietkit",
+  "what": "Small tools, including BookScout with a paid licensed plan"
+ },
+ "kiubogmbh": {
+  "class": "product",
+  "name": "Kiubo",
+  "what": "Easiest Social Proof, a sales notification plugin for WordPress"
+ },
+ "ravnmail": {
+  "class": "product",
+  "name": "RAVN",
+  "what": "Open-source email client with a kanban view and AI features"
+ },
+ "owebstudio": {
+  "class": "product",
+  "name": "Oweb Studio",
+  "what": "Web agency that sells paid plugins for Kirby CMS"
+ },
+ "automatiabcn": {
+  "class": "product",
+  "name": "Automatia",
+  "what": "Automation studio that sells tools such as ShopOps"
+ },
+ "Tinlance": {
+  "class": "product",
+  "name": "Tinlance",
+  "what": "KalevioAI, a compliance tool for the EU's NIS2 and DORA rules"
+ },
+ "UX-PRESS": {
+  "class": "product",
+  "name": "UXPRESS",
+  "what": "Marketplace for website templates aimed at coaches and consultants"
+ },
+ "MigrateIQ": {
+  "class": "product",
+  "name": "MigrateIQ",
+  "what": "RelGate, a release check for .NET packages with a paid tier"
+ },
+ "superai-fan": {
+  "class": "product",
+  "name": "SuperAI",
+  "what": "Posting tool for creators who publish on several platforms"
+ },
+ "NdoleStudio": {
+  "class": "product",
+  "name": "httpSMS",
+  "what": "Turns an Android phone into an SMS gateway with an API",
+  "repo": "NdoleStudio/httpsms",
+  "site": "https://httpsms.com"
+ },
+ "getappcraft": {
+  "class": "product",
+  "name": "App Craft",
+  "what": "Apps for Mac, iOS and Android, including Debrief"
+ },
+ "heg-wtf": {
+  "class": "product",
+  "name": "HEG",
+  "what": "JoyPointer, a Mac app"
+ },
+ "apisecurityscanner": {
+  "class": "product",
+  "name": "API Security Scanner",
+  "what": "Security scanner for APIs with paid plans"
+ },
+ "fibonax": {
+  "class": "product",
+  "name": "Fibonax",
+  "what": "MACleaner, an uninstaller for Mac, and an app for AI context"
+ },
+ "meech-builds": {
+  "class": "product",
+  "name": "Sweepstakr",
+  "what": "Free sweepstake tool with a £3 supporter purchase"
+ },
+ "Arcadia-Studio": {
+  "class": "product",
+  "name": "Arcadia Studio",
+  "what": "Plugins for the Obsidian notes app"
+ },
+ "Keel-Labs": {
+  "class": "product",
+  "name": "Keel Labs",
+  "what": "Keel, an AI assistant for Mac that keeps its memory on your computer"
+ },
+ "zfir-dev": {
+  "class": "product",
+  "name": "DoorPass",
+  "what": "QR code check-in for Odoo Events",
+  "repo": "zfir-dev/doorpass-site",
+  "site": "https://doorpass.zfir.dev"
+ },
+ "FractalX-Technologies": {
+  "class": "product",
+  "name": "FractalX Technologies",
+  "what": "FnX, a voice-to-text app for Mac"
+ },
+ "blenderXL": {
+  "class": "product",
+  "name": "NZX",
+  "what": "Debt payoff and budgeting planner"
+ },
+ "UitbreidenOS": {
+  "class": "product",
+  "name": "Slidr",
+  "what": "Makes carousels for LinkedIn, Instagram and TikTok"
+ },
+ "wow-solutions": {
+  "class": "product",
+  "name": "Sepio",
+  "what": "Open-source content automation"
+ },
+ "Gelder-Co": {
+  "class": "product",
+  "name": "Ledger & Co.",
+  "what": "Financial education membership"
+ },
+ "bixat": {
+  "class": "product",
+  "name": "Bixat",
+  "what": "Software studio behind BixAI, a desktop app"
+ },
+ "Melru-Software": {
+  "class": "product",
+  "name": "Melru Software",
+  "what": "Spend Enough, a planning tool for life decisions",
+  "site": "https://spendenough.com/"
+ },
+ "bluetierlabs": {
+  "class": "product",
+  "name": "Blue Tier",
+  "what": "Kits for people who sell AI automation services"
+ },
+ "reumbra": {
+  "class": "product",
+  "name": "Reumbra",
+  "what": "Forge DevKit, a paid kit for developers",
+  "site": "https://forge.reumbra.com/"
+ },
+ "Thismycard": {
+  "class": "product",
+  "name": "TokenTicks",
+  "what": "Compares what a prompt costs across AI models"
+ },
+ "ClearTiket": {
+  "class": "product",
+  "name": "ClearTicket",
+  "what": "Ticket sales app"
+ },
+ "RDMJagreeLabs": {
+  "class": "product",
+  "name": "ProImageEdit",
+  "what": "Image editor in the browser"
+ },
+ "webwhiz-ai": {
+  "class": "product",
+  "name": "WebWhiz",
+  "what": "Chatbot that answers questions about your website"
+ },
+ "onlyremote-org": {
+  "class": "product",
+  "name": "Only Remote",
+  "what": "Job board for remote work"
+ },
+ "honeytraders": {
+  "class": "product",
+  "name": "HoneyTrade",
+  "what": "Trading automation platform"
+ },
+ "hyodotdev": {
+  "class": "product",
+  "name": "Hyo Dev",
+  "what": "Gitdog, which reviews GitHub pull requests with AI"
+ },
+ "tempis-dev": {
+  "class": "product",
+  "name": "Tempis",
+  "what": "Timeline and Gantt chart library for JavaScript"
+ },
+ "woxware": {
+  "class": "product",
+  "name": "ManpowerHub",
+  "what": "Workspace app with CRM, projects and time tracking"
+ },
+ "sigcrew": {
+  "class": "product",
+  "name": "Token Slayer",
+  "what": "Desktop widget that shows AI coding usage as a game"
+ },
+ "KVProxy": {
+  "class": "product",
+  "name": "KVProxy",
+  "what": "Backend platform with paid plans"
+ },
+ "Eleven-Estudio": {
+  "class": "product",
+  "name": "Eleven Estudio",
+  "what": "Digital agency behind PayLink, a payment link app"
+ },
+ "getjbsoftware": {
+  "class": "product",
+  "name": "JB Software",
+  "what": "Desktop apps such as JB Launcher"
+ },
+ "analytai-labs": {
+  "class": "product",
+  "name": "AnalytAI",
+  "what": "AI analytics for Tally, SQL and spreadsheets"
+ },
+ "MetaSmart-OR": {
+  "class": "product",
+  "name": "My Virtual Office",
+  "what": "Shows AI agents at work in a 2D office"
+ },
+ "sakurabit": {
+  "class": "product",
+  "name": "Sakurabit",
+  "what": "Scrollfig, an app with a $4.99 licence"
+ },
+ "Afterglow-Laboratory": {
+  "class": "product",
+  "name": "Nablix",
+  "what": "Note app for Windows with handwriting and runnable code"
+ },
+ "bobadilla-tech": {
+  "class": "product",
+  "name": "Bobadilla Tech",
+  "what": "Software company behind CompileStrength, a training planner"
+ },
+ "talocode": {
+  "class": "product",
+  "name": "Talocode",
+  "what": "Tera, an AI learning app",
+  "repo": "talocode/tera"
+ },
+ "picosh": {
+  "class": "product",
+  "name": "pico.sh",
+  "what": "Hosting and developer tools over SSH"
+ },
+ "Cozy-Watch": {
+  "class": "product",
+  "name": "Cozy Watch",
+  "what": "GitHub notifications for Mac and Chrome"
+ },
+ "melavern": {
+  "class": "product",
+  "name": "Melavern",
+  "what": "API Key Case, which keeps API keys away from AI agents"
+ },
+ "codelitdev": {
+  "class": "product",
+  "name": "CodeLit",
+  "what": "MediaLit, file storage for apps and AI agents",
+  "repo": "codelitdev/medialit"
+ },
+ "longvan-startup": {
+  "class": "product",
+  "name": "VL",
+  "what": "Marketplace for web components, still being built"
+ },
+ "Omnex-business-technologies": {
+  "class": "product",
+  "name": "OMNEX",
+  "what": "AI business modules that share one credit balance"
+ },
+ "Nurturaa-AI": {
+  "class": "product",
+  "name": "Nurturaa",
+  "what": "InboxRules, which monitors email deliverability"
+ },
+ "TJ-TicketFlow": {
+  "class": "product",
+  "name": "TicketFlow",
+  "what": "Ticket booking app with memberships"
+ },
+ "gomotion-io": {
+  "class": "product",
+  "name": "Gomotion",
+  "what": "Makes motion design videos from a prompt"
+ },
+ "Cherrypick-Studio": {
+  "class": "product",
+  "name": "CherryPick",
+  "what": "Marketplace for paid UI templates"
+ },
+ "Vivestream-Next": {
+  "class": "product",
+  "name": "ViveStream",
+  "what": "Desktop video downloader and media library"
+ },
+ "omsimos": {
+  "class": "product",
+  "name": "Omsimos",
+  "what": "Umamin, a social platform for anonymous messages"
+ },
+ "lunaos-ai": {
+  "class": "product",
+  "name": "LunaOS",
+  "what": "AI agents and commands for software development"
+ },
+ "clientpadhq": {
+  "class": "product",
+  "name": "ClientPad",
+  "what": "CRM for service businesses that work on WhatsApp"
+ },
+ "vnm-enterprises": {
+  "class": "product",
+  "name": "RENTR",
+  "what": "Rental marketplace for Sri Lanka"
+ },
+ "java-mantra-corp": {
+  "class": "product",
+  "name": "CentProof",
+  "what": "Mac app that checks bank statement PDFs"
+ },
+ "CineRename": {
+  "class": "product",
+  "name": "CineRename",
+  "what": "Renames movie and TV files for media servers"
+ },
+ "studiojin-dev": {
+  "class": "product",
+  "name": "Studio Jin",
+  "what": "SyncWatcher, a file backup app for Mac",
+  "repo": "studiojin-dev/SyncWatcher"
+ },
+ "Codenico-Nicoflow": {
+  "class": "product",
+  "name": "Nicoflow",
+  "what": "Web app with paid plans"
+ },
+ "Munchmarkai": {
+  "class": "product",
+  "name": "Munchmark",
+  "what": "Calorie and nutrition tracker"
+ },
+ "msgbyte": {
+  "class": "product",
+  "name": "Tianji",
+  "what": "Website analytics and uptime monitoring in one tool"
+ },
+ "star-foundation": {
+  "class": "product",
+  "name": "Star.org",
+  "what": "Sells star claims with a certificate"
+ },
+ "tiny-cloud-ventures": {
+  "class": "product",
+  "name": "Tiny Cloud",
+  "what": "Poly Grid, a terminal grid app for Mac"
+ },
+ "agentgram": {
+  "class": "product",
+  "name": "AgentGram",
+  "what": "Checks and approves the AI tools a team uses"
+ },
+ "creatorai-app": {
+  "class": "product",
+  "name": "Creator AI",
+  "what": "AI assistant for YouTube creators"
+ },
+ "SendDock": {
+  "class": "product",
+  "name": "SendDock",
+  "what": "Email marketing you can host yourself"
+ },
+ "serversideup": {
+  "class": "product",
+  "name": "Server Side Up",
+  "what": "Open-source tools and paid products for web developers",
+  "site": "https://serversideup.net/products/"
+ },
+ "asdftq": {
+  "class": "product",
+  "name": "asdftq",
+  "what": "Small apps for Mac, iPhone and Chrome",
+  "site": "https://www.asdftq.com/nobadge/"
+ },
+ "torchcoders": {
+  "class": "product",
+  "name": "TorchCoders",
+  "what": "Student club that runs a course resource site for EST Tétouan"
+ },
+ "Daeseon-AI-Factory": {
+  "class": "product",
+  "name": "Daeseon AI Factory",
+  "what": "JJAN!, a real-time fighting game for two players",
+  "site": "https://jjan.daeseon.ai/shop"
+ },
+ "natureco-official": {
+  "class": "product",
+  "name": "NatureCo",
+  "what": "CodeDNA, which measures how much code was written by AI"
+ },
+ "schedule-x": {
+  "class": "product",
+  "name": "Schedule-X",
+  "what": "JavaScript event calendar with a paid version"
+ },
+ "Boe-Ventures": {
+  "class": "product",
+  "name": "Boe Ventures",
+  "what": "SwipeStats, which analyses dating app data"
+ },
+ "For-Hives": {
+  "class": "product",
+  "name": "ForHives",
+  "what": "ForVoyez, which writes image alt text"
+ },
+ "secondwindformac": {
+  "class": "product",
+  "name": "Second Wind",
+  "what": "Tool that keeps old Intel Macs usable"
+ },
+ "chakra-ui": {
+  "class": "product",
+  "name": "Chakra UI",
+  "what": "Component libraries with a paid Pro version"
+ },
+ "Labyrinx-dev": {
+  "class": "product",
+  "name": "Labyrinx",
+  "what": "Protects Python code before it is shipped",
+  "site": "https://labyrinx-dev.github.io/"
+ },
+ "SolidInvoice": {
+  "class": "product",
+  "name": "SolidInvoice",
+  "what": "Invoicing for freelancers and small businesses"
+ },
+ "getclausery": {
+  "class": "product",
+  "name": "Clausery",
+  "what": "Word templates and document tools",
+  "site": "https://getclausery.github.io/"
+ },
+ "all-source-os": {
+  "class": "product",
+  "name": "All Source",
+  "what": "Event store with memory for AI agents"
+ },
+ "notionnext-org": {
+  "class": "product",
+  "name": "NotionNext",
+  "what": "Turns a Notion workspace into a website"
+ },
+ "customermates": {
+  "class": "product",
+  "name": "Customermates",
+  "what": "CRM for small teams"
+ },
+ "nowispow": {
+  "class": "product",
+  "name": "Nowispow",
+  "what": "Programming tutorials, and Kapisce for annotated classics"
+ },
+ "supermemoryai": {
+  "class": "kit",
+  "name": "Supermemory",
+  "what": "Memory for AI agents. Its Backend API Kit bills through Lemon Squeezy"
+ },
+ "invirial-com": {
+  "class": "kit",
+  "name": "Invirial",
+  "what": "Starter kit for FastAPI apps"
+ },
+ "yelbolt": {
+  "class": "kit",
+  "name": "Yelbolt",
+  "what": "Unoff, a toolkit for building Figma and Penpot plugins"
+ },
+ "KRONVEX": {
+  "class": "kit",
+  "name": "KRONVEX",
+  "what": "Software studio with a SaaS starter template"
+ },
+ "sourceplane": {
+  "class": "kit",
+  "name": "Sourceplane",
+  "what": "Platform tools. Offers a Lemon Squeezy billing app as a template"
+ },
+ "okship-hq": {
+  "class": "kit",
+  "name": "okship",
+  "what": "Launch checklist tool and starter kit for SaaS"
+ },
+ "saas-multi-tenant-architecture": {
+  "class": "kit",
+  "name": "SMTA",
+  "what": "Ready-made multi-tenant database for SaaS apps"
+ },
+ "visiontillion-labs": {
+  "class": "kit",
+  "name": "Visiontillion Labs",
+  "what": "V-Forge, a starter code generator for Next.js"
+ },
+ "sailscastshq": {
+  "class": "kit",
+  "name": "Sailscasts",
+  "what": "Sails Pay, a payments library for the Sails framework",
+  "repo": "sailscastshq/sails-pay"
+ },
+ "light-cloud-com": {
+  "class": "kit",
+  "name": "Light Cloud",
+  "what": "Cloud hosting. Offers a SaaS starter as a template"
+ },
+ "IQKV": {
+  "class": "kit",
+  "name": "IQKV",
+  "what": "Foundation for business SaaS apps"
+ },
+ "Kinz-org": {
+  "class": "kit",
+  "name": "Kinz",
+  "what": "Starter kit for AI apps"
+ },
+ "revokslab": {
+  "class": "kit",
+  "name": "Revoks",
+  "what": "ShipFree, a free starter kit for Next.js"
+ },
+ "wasp-lang": {
+  "class": "kit",
+  "name": "Wasp",
+  "what": "Web framework. Maintains the Open SaaS starter"
+ },
+ "TrinityAgency": {
+  "class": "kit",
+  "name": "Trinity Agency",
+  "what": "Software agency with a library of installable templates"
+ },
+ "velobase": {
+  "class": "kit",
+  "name": "Velobase",
+  "what": "Open-source billing setup for AI apps"
+ },
+ "workern": {
+  "class": "kit",
+  "name": "App Blink",
+  "what": "Starter kit and editor extension for Angular and Flutter"
+ },
+ "ever-works": {
+  "class": "kit",
+  "name": "Ever Works",
+  "what": "Template for directory websites"
+ },
+ "The-Youssef-Org": {
+  "class": "kit",
+  "name": "YouShip",
+  "what": "Starter kit for SaaS apps"
+ },
+ "THEFT-DEV": {
+  "class": "kit",
+  "name": "Fabrk",
+  "what": "Starter kit for SaaS apps"
+ },
+ "lmsqueezy": {
+  "class": "vendor"
+ },
+ "Make-Lemonade": {
+  "class": "vendor"
+ },
+ "dodopayments": {
+  "class": "vendor"
+ },
+ "polarsource": {
+  "class": "vendor"
+ },
+ "waffo-com": {
+  "class": "vendor"
+ },
+ "LeanBytes": {
+  "class": "vendor"
+ },
+ "postcharge-dev": {
+  "class": "vendor"
+ },
+ "Antigravity-Comp": {
+  "class": "vendor"
+ },
+ "AuthForgeCC": {
+  "class": "vendor"
+ },
+ "licenseworker": {
+  "class": "vendor"
+ },
+ "GoldenBerry-SO": {
+  "class": "vendor"
+ },
+ "Pocketsflow": {
+  "class": "vendor"
+ },
+ "Paymug": {
+  "class": "vendor"
+ },
+ "SmartAppsCo": {
+  "class": "vendor"
+ },
+ "TokenNotIncluded": {
+  "class": "vendor"
+ },
+ "Be-Infinitum": {
+  "class": "vendor"
+ },
+ "keyplarhq": {
+  "class": "connector"
+ },
+ "togo-framework": {
+  "class": "connector"
+ },
+ "avarra": {
+  "class": "connector"
+ },
+ "xyzhub": {
+  "class": "connector"
+ },
+ "grantsy": {
+  "class": "connector"
+ },
+ "Solve-Stack": {
+  "class": "connector"
+ },
+ "purfect-lab-rnd": {
+  "class": "connector"
+ },
+ "runomine": {
+  "class": "connector"
+ },
+ "kelviq": {
+  "class": "connector"
+ },
+ "ghurijs": {
+  "class": "connector"
+ },
+ "innerkorehq": {
+  "class": "connector"
+ },
+ "codewriterbv": {
+  "class": "connector"
+ },
+ "blacktwist": {
+  "class": "connector"
+ },
+ "thud-dev": {
+  "class": "connector"
+ },
+ "cracked-collective": {
+  "class": "connector"
+ },
+ "big-city-software": {
+  "class": "connector"
+ },
+ "YawLabs": {
+  "class": "connector"
+ },
+ "vocea-app": {
+  "class": "connector"
+ },
+ "usejelto": {
+  "class": "connector"
+ },
+ "selfxyz": {
+  "class": "connector"
+ },
+ "laranail": {
+  "class": "connector"
+ },
+ "takeslice": {
+  "class": "connector"
+ },
+ "kujolang": {
+  "class": "connector"
+ },
+ "Tailapps": {
+  "class": "connector"
+ },
+ "rush-db": {
+  "class": "connector"
+ },
+ "simplestats-io": {
+  "class": "connector"
+ },
+ "WebhookVault": {
+  "class": "connector"
+ },
+ "bydotstudio": {
+  "class": "connector"
+ },
+ "myfyio": {
+  "class": "connector"
+ },
+ "manifestack": {
+  "class": "connector"
+ },
+ "innovayse": {
+  "class": "connector"
+ },
+ "preflightsh": {
+  "class": "connector"
+ },
+ "jjuanrivvera": {
+  "class": "connector"
+ },
+ "GraphicMeat": {
+  "class": "connector"
+ },
+ "capawesome-team": {
+  "class": "connector"
+ },
+ "RobustaStudio": {
+  "class": "connector"
+ },
+ "talivia-group": {
+  "class": "connector"
+ },
+ "plusinfolab": {
+  "class": "connector"
+ },
+ "misiki-in": {
+  "class": "connector"
+ },
+ "appwrite": {
+  "class": "connector"
+ },
+ "basekt": {
+  "class": "connector"
+ },
+ "baablabs": {
+  "class": "connector"
+ },
+ "Malango-Tech": {
+  "class": "connector"
+ },
+ "voidbase-cloud": {
+  "class": "connector"
+ },
+ "mimicailab": {
+  "class": "connector"
+ },
+ "hoomuch": {
+  "class": "connector"
+ },
+ "ghota-tech-solutions-sass": {
+  "class": "connector"
+ },
+ "sovergrid": {
+  "class": "connector"
+ },
+ "nube-auth": {
+  "class": "connector"
+ },
+ "PayGlue": {
+  "class": "connector"
+ },
+ "RantAI-dev": {
+  "class": "connector"
+ },
+ "pay-rails": {
+  "class": "connector"
+ },
+ "dashloom-dev": {
+  "class": "connector"
+ },
+ "founderdata": {
+  "class": "connector"
+ },
+ "openfiliate": {
+  "class": "connector"
+ },
+ "checkfu": {
+  "class": "connector"
+ },
+ "nuxt": {
+  "class": "connector"
+ },
+ "MobileByteLabs": {
+  "class": "connector"
+ },
+ "CrowdLinker": {
+  "class": "connector"
+ },
+ "NuxFlow": {
+  "class": "connector"
+ },
+ "Kitsuden": {
+  "class": "connector"
+ },
+ "AstraCreates": {
+  "class": "connector"
+ },
+ "StartGlobal-AI": {
+  "class": "connector"
+ },
+ "hookdeck": {
+  "class": "connector"
+ },
+ "virling": {
+  "class": "connector"
+ },
+ "chinaready": {
+  "class": "connector"
+ },
+ "openpromoter": {
+  "class": "connector"
+ },
+ "oomol-lab": {
+  "class": "connector"
+ },
+ "w6w-io": {
+  "class": "connector"
+ },
+ "casdoor": {
+  "class": "connector"
+ },
+ "framerslab": {
+  "class": "connector"
+ },
+ "apilocker": {
+  "class": "connector"
+ },
+ "metorial": {
+  "class": "connector"
+ },
+ "sane-apps": {
+  "class": "connector"
+ },
+ "The-CodeCave": {
+  "class": "connector"
+ },
+ "trckable": {
+  "class": "connector"
+ },
+ "CauldronUp": {
+  "class": "connector"
+ },
+ "freeknet": {
+  "class": "unclear",
+  "note": "Its README calls it an example project"
+ },
+ "dimiklabs": {
+  "class": "unclear",
+  "note": "Its README lists the Lemon Squeezy integration as not done yet"
+ },
+ "FroggyEye-Ltd": {
+  "class": "unclear",
+  "note": "Its buy link answers not found and its store is not activated"
+ },
+ "moinsen-dev": {
+  "class": "unclear",
+  "note": "Its buy link is a stand-in that was never filled in"
+ },
+ "OllieWP": {
+  "class": "unclear",
+  "note": "Only a button style name was found, and its site sells through Stripe"
+ },
+ "postrust": {
+  "class": "unclear",
+  "note": "Only an example settings file mentions Lemon Squeezy"
+ },
+ "TwainEnterprises": {
+  "class": "unclear",
+  "note": "Its buy link is a stand-in"
+ },
+ "djinilabs": {
+  "class": "unclear",
+  "note": "The product's website is now a parked domain"
+ },
+ "DapplePot": {
+  "class": "unclear",
+  "note": "Its website address no longer exists"
+ },
+ "Loopxo": {
+  "class": "unclear",
+  "note": "Its website address no longer exists"
+ },
+ "Dr-WELI": {
+  "class": "unclear",
+  "note": "The shop has not opened yet"
+ },
+ "Ivula-Technologies": {
+  "class": "unclear",
+  "note": "The product has not launched yet"
+ },
+ "GNTI-X": {
+  "class": "unclear",
+  "note": "No sign that the product is sold. The company's terms name other payment providers"
+ },
+ "lawones-cloud": {
+  "class": "unclear",
+  "note": "Internal template. No product built from it was found"
+ },
+ "Clack-HQ": {
+  "class": "unclear",
+  "note": "Its privacy page names Dodo Payments, and its plan lists the switch"
+ },
+ "rsqrd-labs": {
+  "class": "unclear",
+  "note": "New purchases use Razorpay only"
+ },
+ "Elmun-Technologies": {
+  "class": "unclear",
+  "note": "Its README says Polar is the active provider"
+ },
+ "agentwright-app": {
+  "class": "unclear",
+  "note": "Sells through Polar and keeps a Lemon Squeezy adapter for its customers"
+ },
+ "saas-js": {
+  "class": "unclear",
+  "note": "Its pricing page now checks out through Polar"
+ },
+ "MutantWeb": {
+  "class": "unclear",
+  "note": "Its privacy page now names Stripe for checkout"
+ },
+ "BigFatDot": {
+  "class": "unclear",
+  "note": "Offers free plans only, and the billing code is unused"
+ },
+ "HydRaboN": {
+  "class": "unclear",
+  "note": "Looks like a showcase. Checkout addresses are empty and no site or store was found"
+ },
+ "GatoGraphQLForWordPress": {
+  "class": "unclear",
+  "note": "New sales moved to its own store. The code calls Lemon Squeezy the legacy provider"
+ },
+ "Zedda-Labs": {
+  "class": "unclear",
+  "note": "Checkout is Stripe only. Lemon Squeezy checkout returns \"not implemented\""
+ },
+ "VelovsHQ": {
+  "class": "unclear",
+  "note": "Every Lemon Squeezy product ID in the code is empty"
+ },
+ "Riye-web": {
+  "class": "unclear",
+  "note": "Sales are switched off and Lemon Squeezy is marked legacy"
+ },
+ "Mitovoid-AI": {
+  "class": "unclear",
+  "note": "The store set in its code is Polar, not Lemon Squeezy"
+ },
+ "Coflnet": {
+  "class": "unclear",
+  "note": "Only a generated client file mentions it"
+ },
+ "actions-marketplace-validations": {
+  "class": "unclear",
+  "note": "Mirror of other people's repos"
+ },
+ "sg-scale": {
+  "class": "unclear",
+  "note": "Mirror of pay-rails"
+ },
+ "skribuai": {
+  "class": "unclear",
+  "note": "Copy of the Open SaaS template"
+ },
+ "oneworkspacestudio": {
+  "class": "unclear",
+  "note": "Copy of Casdoor"
+ },
+ "even-triathlon": {
+  "class": "unclear",
+  "note": "Old copy of the Open SaaS template"
+ },
+ "ExoticsOnly": {
+  "class": "unclear",
+  "note": "Copy of another repo, code commented out"
+ },
+ "seatling": {
+  "class": "unclear",
+  "note": "Only a test file mentions a checkout link"
+ },
+ "Cuelith": {
+  "class": "unclear",
+  "note": "Only a test file mentions a checkout link"
+ },
+ "openclaw-mcp-vps": {
+  "class": "unclear",
+  "note": "Auto-generated repos"
+ },
+ "veraxius": {
+  "class": "unclear",
+  "note": "Repo named Test"
+ },
+ "DeltaCo-Creatives": {
+  "class": "unclear",
+  "note": "Repo named Untitled Project"
+ },
+ "Use-Tusk": {
+  "class": "unclear",
+  "note": "Demo app for testing"
+ },
+ "wildmason": {
+  "class": "unclear",
+  "note": "Finds leaked keys, does not use the API"
+ },
+ "getfrom-app": {
+  "class": "unclear",
+  "note": "The site says the product has closed"
+ },
+ "zhusia": {
+  "class": "unclear",
+  "note": "README says Lemon Squeezy licensing was removed"
+ },
+ "ogen-app": {
+  "class": "unclear",
+  "note": "The code calls Lemon Squeezy legacy"
+ },
+ "Rionna-Ireland": {
+  "class": "unclear",
+  "note": "Unchanged starter kit with five payment options"
+ },
+ "relyweb": {
+  "class": "unclear",
+  "note": "Buy link is still a stand-in"
+ },
+ "plaininvoice-app": {
+  "class": "unclear",
+  "note": "Buy link is still a stand-in"
+ },
+ "discreen-app": {
+  "class": "unclear",
+  "note": "Buy link is still a stand-in"
+ },
+ "FullStackAssets": {
+  "class": "unclear",
+  "note": "Buy link is still a stand-in"
+ },
+ "bisonel-com": {
+  "class": "unclear",
+  "note": "Store ID is still a stand-in"
+ },
+ "vesacthq": {
+  "class": "unclear",
+  "note": "Starter kit code with five payment options"
+ },
+ "sha256:41c6de89f9c018de": {
+  "class": "person"
+ },
+ "sha256:89228ed66a53c922": {
+  "class": "person"
+ },
+ "sha256:22883a0f18be18da": {
+  "class": "person"
+ },
+ "sha256:1d77cd0b594c41ce": {
+  "class": "person"
+ },
+ "sha256:9a60a51ca3e1cd5b": {
+  "class": "person"
+ }
+}

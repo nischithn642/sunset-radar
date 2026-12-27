@@ -1,0 +1,36 @@
+{
+  "name": "sunset-radar",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Finds organisations whose public code still depends on an API with a shutdown date.",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "discover": "node scanner/1-discover.ts",
+    "scan": "node scanner/2-scan.ts",
+    "sites": "node scanner/3-sites.ts",
+    "rank": "node scanner/4-rank.ts",
+    "verify": "node scanner/5-check.ts",
+    "test": "node --test \"scanner/tests/*.test.ts\"",
+    "dev": "vite",
+    "check": "tsc",
+    "build": "tsc && vite build && vite build --ssr src/prerender.tsx && node scripts/prerender.ts",
+    "preview": "vite preview --port 4791 --strictPort"
+  },
+  "dependencies": {
+    "@fontsource-variable/schibsted-grotesk": "^6.0.1",
+    "@fontsource/spline-sans-mono": "^6.0.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

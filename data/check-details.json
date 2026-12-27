@@ -1,0 +1,507 @@
+{
+ "note": "Answers from the AI reviewers for the two samples, kept as written. They describe the list before the fixes that followed.",
+ "first_sample": [
+  {
+   "org": "NdoleStudio",
+   "real_code": "yes",
+   "own_use": "yes",
+   "description": "yes",
+   "use_label": "yes",
+   "moved": "no",
+   "affected": "yes",
+   "notes": "Live LS checkout URLs in httpsms.com config; repo active 2026-12-25."
+  },
+  {
+   "org": "sigcrew",
+   "real_code": "yes",
+   "own_use": "yes",
+   "description": "yes",
+   "use_label": "yes",
+   "moved": "no",
+   "affected": "yes",
+   "notes": "License check and checkout URL in code; store page loads."
+  },
+  {
+   "org": "creatorai-app",
+   "real_code": "yes",
+   "own_use": "yes",
+   "description": "yes",
+   "use_label": "yes",
+   "moved": "no",
+   "affected": "yes",
+   "notes": "Billing code; trycreatorai.com/privacy names Lemon Squeezy as payment processor. Last commit 2026-10-15."
+  },
+  {
+   "org": "ever-works",
+   "real_code": "yes",
+   "own_use": "yes",
+   "description": "yes",
+   "use_label": "yes",
+   "moved": "no",
+   "affected": "yes",
+   "notes": "Kit with four providers, README config example uses stripe; only users who chose Lemon Squeezy must change."
+  },
+  {
+   "org": "saas-js",
+   "real_code": "yes",
+   "own_use": "no",
+   "description": "yes",
+   "use_label": "yes",
+   "moved": "yes",
+   "affected": "no",
+   "notes": "own_use/affected no, moved yes: apps/website/app/checkout/route.ts uses Polar (at the pinned commit) and saas-js.com/pricing buy buttons point to /checkout?products=<uuid>. Leftovers only: lemon.js and affiliate script, old README beta link, terms dated April 2025 naming Lemon Squeezy and Gumroad. use_label live is true by the script-only definition but misleading."
+  },
+  {
+   "org": "saas-multi-tenant-architecture",
+   "real_code": "yes",
+   "own_use": "yes",
+   "description": "yes",
+   "use_label": "yes",
+   "moved": "no",
+   "affected": "yes",
+   "notes": "Kit with Stripe and Lemon Squeezy providers; only Lemon Squeezy users must change."
+  },
+  {
+   "org": "workern",
+   "real_code": "yes",
+   "own_use": "yes",
+   "description": "yes",
+   "use_label": "yes",
+   "moved": "no",
+   "affected": "yes",
+   "notes": "Kit ships Lemon Squeezy as one of several gateways; appblink.dev itself charges via Razorpay only. Only Lemon Squeezy users of the kit must change. README.md at repo root is 404."
+  },
+  {
+   "org": "The-Youssef-Org",
+   "real_code": "yes",
+   "own_use": "yes",
+   "description": "yes",
+   "use_label": "yes",
+   "moved": "no",
+   "affected": "yes",
+   "notes": "Kit; src/config.ts defaults paymentProvider to stripe; only Lemon Squeezy users must change."
+  },
+  {
+   "org": "For-Hives",
+   "real_code": "yes",
+   "own_use": "yes",
+   "description": "yes",
+   "use_label": "yes",
+   "moved": "no",
+   "affected": "yes",
+   "notes": "forvoyez.com privacy policy (updated 2026-10-13) names Lemon Squeezy as merchant of record; src/services/lemonsqueezy.service.js in use. Quoted signals are only env example and package.json, weak on their own."
+  },
+  {
+   "org": "getclausery",
+   "real_code": "yes",
+   "own_use": "yes",
+   "description": "yes",
+   "use_label": "no",
+   "moved": "no",
+   "affected": "yes",
+   "notes": "use_label wrong: should be live. getclausery.github.io/ and /pricing/ carry getclausery.lemonsqueezy.com/checkout/buy links. website/live_page are null but the site exists."
+  },
+  {
+   "org": "MutantWeb",
+   "real_code": "yes",
+   "own_use": "no",
+   "description": "yes",
+   "use_label": "yes",
+   "moved": "yes",
+   "affected": "no",
+   "notes": "moved yes: bench.a2apark.com/privacy (effective 2026-09-30) says Stripe processes checkout and entitlement. README and src/licensing.mjs (last commit 2026-09-13) still name Lemon Squeezy and are stale. website null but bench.a2apark.com exists."
+  },
+  {
+   "org": "BigFatDot",
+   "real_code": "yes",
+   "own_use": "no",
+   "description": "yes",
+   "use_label": "yes",
+   "moved": "yes",
+   "affected": "no",
+   "notes": "moved yes: LICENSING.md says bigmcp.cloud is a free demo platform; README says no license keys; SubscriptionPage.tsx lists Free plans; TLS certificate on bigmcp.cloud and app.bigmcp.cloud is expired. Cloud billing code remains in repo but nothing shows anyone is charged."
+  },
+  {
+   "org": "okship-hq",
+   "real_code": "yes",
+   "own_use": "yes",
+   "description": "yes",
+   "use_label": "yes",
+   "moved": "no",
+   "affected": "yes",
+   "notes": "Generator offers stripe, lemonsqueezy, paddle, creem; product itself is free during beta. Only Lemon Squeezy users must change."
+  },
+  {
+   "org": "CineRename",
+   "real_code": "yes",
+   "own_use": "yes",
+   "description": "yes",
+   "use_label": "no",
+   "moved": "no",
+   "affected": "yes",
+   "notes": "use_label wrong: should be live. cinerename.app/pricing links to store.cinerename.app/checkout/buy/..., a Lemon Squeezy store on a custom domain."
+  },
+  {
+   "org": "HydRaboN",
+   "real_code": "yes",
+   "own_use": "unsure",
+   "description": "yes",
+   "use_label": "yes",
+   "moved": "no",
+   "affected": "unsure",
+   "notes": "No evidence anyone is charged: no website or store, CHECKOUT_URL_* empty in .env.example, app URL is 127.0.0.1, multi-provider plumbing (Lemon Squeezy, Polar, Stripe). README is a showcase. Type product is not supported."
+  },
+  {
+   "org": "GatoGraphQLForWordPress",
+   "real_code": "yes",
+   "own_use": "no",
+   "description": "yes",
+   "use_label": "no",
+   "moved": "yes",
+   "affected": "unsure",
+   "notes": "own_use: current checkout is FluentCart at store.gatoplugins.com (seen on https://gatographql.com/pricing); LemonSqueezyMarketplaceProviderServiceTrait.php calls LS 'the legacy marketplace provider'. use_label: live_page JS chunk only calls window.createLemonSqueezy if it exists; no shop address, checkout link or script; label should be code. affected: plugin still validates old LS licence keys; number of holders unknown."
+  },
+  {
+   "org": "VelovsHQ",
+   "real_code": "yes",
+   "own_use": "unsure",
+   "description": "unsure",
+   "use_label": "yes",
+   "moved": "unsure",
+   "affected": "unsure",
+   "notes": "lib/config/pricing.ts has every variantId empty, so no configured LS product; Stripe is also wired. https://www.velovs.com/ shows a market-intelligence product (ASMO), with no pricing and no LS; it does not confirm the finance workspace is deployed."
+  },
+  {
+   "org": "codelitdev",
+   "real_code": "yes",
+   "own_use": "yes",
+   "description": "yes",
+   "use_label": "yes",
+   "moved": "no",
+   "affected": "yes",
+   "notes": "Terms and privacy pages in frontlit/pages name Lemon Squeezy as payment processor. A Dodo adapter already exists beside LS (apps/api/src/billing/providers.ts), so a switch may be in preparation."
+  },
+  {
+   "org": "revokslab",
+   "real_code": "yes",
+   "own_use": "yes",
+   "description": "yes",
+   "use_label": "yes",
+   "moved": "no",
+   "affected": "yes",
+   "notes": "LS is one of several optional providers. README feature list omits it but later names it; website still advertises it."
+  },
+  {
+   "org": "gomotion-io",
+   "real_code": "yes",
+   "own_use": "yes",
+   "description": "yes",
+   "use_label": "yes",
+   "moved": "no",
+   "affected": "yes",
+   "notes": "Repo README and checkout code use LS. Not verifiable on the live site: https://www.gomotion.io/pricing returned HTTP 500 and no LS reference was found."
+  },
+  {
+   "org": "Afterglow-Laboratory",
+   "real_code": "yes",
+   "own_use": "yes",
+   "description": "yes",
+   "use_label": "yes",
+   "moved": "no",
+   "affected": "yes",
+   "notes": "Checkout links present on https://nablix.app/pricing/."
+  },
+  {
+   "org": "IQKV",
+   "real_code": "yes",
+   "own_use": "yes",
+   "description": "yes",
+   "use_label": "yes",
+   "moved": "no",
+   "affected": "yes",
+   "notes": "LS is an optional gateway; default is STRIPE in application.yml, application-prd.yml and application-uat.yml. Only users who set LEMON_SQUEEZY are affected."
+  },
+  {
+   "org": "Riye-web",
+   "real_code": "no",
+   "own_use": "unsure",
+   "description": "no",
+   "use_label": "yes",
+   "moved": "unsure",
+   "affected": "unsure",
+   "notes": "real_code: all three quoted signals are two comments (lines 29, 369) and getOrder (line 151), which is not an LS call; real LS code does exist elsewhere (pay/providers/legacy.js, webhook route). own_use: SALES_MODE = \"off\" in wrangler.toml (dashboard can override; not visible). description: README says Windows only, Mac code is not released. moved: LS marked legacy, not extended; new payment layer is Toss/PortOne plus bank transfer."
+  },
+  {
+   "org": "owebstudio",
+   "real_code": "yes",
+   "own_use": "yes",
+   "description": "yes",
+   "use_label": "no",
+   "moved": "no",
+   "affected": "yes",
+   "notes": "use_label: should be live. https://owebstudio.com/kirby/plugins/instagram-feed (and other plugin pages) carry owebstudio.lemonsqueezy.com checkout links; live_page was missed."
+  },
+  {
+   "org": "natureco-official",
+   "real_code": "yes",
+   "own_use": "unsure",
+   "description": "yes",
+   "use_label": "yes",
+   "moved": "no",
+   "affected": "unsure",
+   "notes": "Checkout code and README say LS, but variant IDs come only from env and no hosted CodeDNA deployment was found, so no evidence anyone is charged. https://natureco.me is a different product that says payments go through Polar."
+  },
+  {
+   "org": "arctidedev",
+   "real_code": "yes",
+   "own_use": "yes",
+   "description": "yes",
+   "use_label": "yes",
+   "moved": "no",
+   "affected": "yes",
+   "notes": "Checkout link on https://arctide.dev/products/arc-01. Gumroad is offered as an alternative."
+  },
+  {
+   "org": "KRONVEX",
+   "real_code": "yes",
+   "own_use": "yes",
+   "description": "yes",
+   "use_label": "yes",
+   "moved": "no",
+   "affected": "yes",
+   "notes": "Optional provider only: env default is mock, wrangler.jsonc sets stripe. Only users who choose lemonsqueezy are affected."
+  },
+  {
+   "org": "Zedda-Labs",
+   "real_code": "unsure",
+   "own_use": "no",
+   "description": "yes",
+   "use_label": "yes",
+   "moved": "no",
+   "affected": "no",
+   "notes": "Quoted signals are only .env.example placeholder lines. services/core-engine/routers/billing.py creates checkouts for Stripe only; provider lemonsqueezy gets HTTP 501. Only an LS webhook handler exists, so it cannot charge through LS as written."
+  },
+  {
+   "org": "reumbra",
+   "real_code": "yes",
+   "own_use": "yes",
+   "description": "yes",
+   "use_label": "no",
+   "moved": "no",
+   "affected": "yes",
+   "notes": "use_label: should be live. https://forge.reumbra.com/ loads lemon.js and has three reumbra.lemonsqueezy.com checkout links; live_page was missed."
+  },
+  {
+   "org": "Cherrypick-Studio",
+   "real_code": "yes",
+   "own_use": "unsure",
+   "description": "yes",
+   "use_label": "yes",
+   "moved": "no",
+   "affected": "unsure",
+   "notes": "LS checkout and webhook code is real, but no store, product ID or deployed site was found; the only LS URL in README is a sample."
+  }
+ ],
+ "second_sample": [
+  {
+   "org": "schedule-x",
+   "real_code": "yes",
+   "own_use": "yes",
+   "description": "yes",
+   "use_label": "yes",
+   "moved": "no",
+   "affected": "yes",
+   "notes": "Passed. Premium page, lemon.js and checkout route in place; terms name Lemon Squeezy as a sales channel. https://schedule-x.dev/premium"
+  },
+  {
+   "org": "melavern",
+   "real_code": "yes",
+   "own_use": "yes",
+   "description": "yes",
+   "use_label": "yes",
+   "moved": "no",
+   "affected": "yes",
+   "notes": "Passed. Live buy link on home page; terms and privacy name Lemon Squeezy as Merchant of Record. https://apikeycase.melavern.com/"
+  },
+  {
+   "org": "msgbyte",
+   "real_code": "yes",
+   "own_use": "yes",
+   "description": "yes",
+   "use_label": "yes",
+   "moved": "no",
+   "affected": "unsure",
+   "notes": "affected unsure: hosted app reports enableBilling=true (https://app.tianji.dev/trpc/global.config) and billing code is LS only, but allowRegister=false and pricing page still shows a cloud waitlist / 'Coming Soon' with no price (https://tianji.dev/pricing/), so paying customers are not shown. Self-hosting is free."
+  },
+  {
+   "org": "DapplePot",
+   "real_code": "yes",
+   "own_use": "unsure",
+   "description": "no",
+   "use_label": "yes",
+   "moved": "unsure",
+   "affected": "unsure",
+   "notes": "description wrong: DapplePot calls itself an AI Agent Security & Monitoring Platform (https://github.com/DapplePot/dapplepot-website/blob/HEAD/app/layout.jsx). own_use unsure: website source privacy and terms say Pro/Team plans are billed by Lemon Squeezy (https://github.com/DapplePot/dapplepot-website/blob/HEAD/app/terms/page.jsx), but dapplepot.com, app. and www. do not resolve (NXDOMAIN on 8.8.8.8 and 1.1.1.1; RDAP 404 https://rdap.verisign.com/com/v1/domain/dapplepot.com). moved unsure: no provider switch seen, but the service appears offline; last api and website commits July 2026. affected unsure for the same reason."
+  },
+  {
+   "org": "serversideup",
+   "real_code": "yes",
+   "own_use": "yes",
+   "description": "yes",
+   "use_label": "yes",
+   "moved": "no",
+   "affected": "yes",
+   "notes": "Passed. Books sold through LS: buy links on https://serversideup.net/products/ and https://serversideup.net/products/building-multi-platform-browser-extensions/ (custom domain store.serversideup.net). The amplitudejs page given as website has no LS link itself; it is only the open-source library page. A newer Docker marketplace product uses Stripe for sellers, not a replacement for book sales."
+  },
+  {
+   "org": "supermemoryai",
+   "real_code": "yes",
+   "own_use": "yes",
+   "description": "yes",
+   "use_label": "yes",
+   "moved": "no",
+   "affected": "yes",
+   "notes": "Passed for kit users who chose LS (only provider in the kit). Caveats: kit last commit Feb 2025, demo domain does not resolve; Supermemory itself does not bill through LS (pricing page shows other providers, https://supermemory.ai/pricing). https://github.com/supermemoryai/backend-api-kit"
+  },
+  {
+   "org": "asdftq",
+   "real_code": "yes",
+   "own_use": "yes",
+   "description": "yes",
+   "use_label": "no",
+   "moved": "no",
+   "affected": "yes",
+   "notes": "use_label should be 'live', not 'store': public product page has LS buy links. https://www.asdftq.com/nobadge/"
+  },
+  {
+   "org": "fibonax",
+   "real_code": "yes",
+   "own_use": "yes",
+   "description": "yes",
+   "use_label": "no",
+   "moved": "no",
+   "affected": "unsure",
+   "notes": "use_label should be 'live': public page has LS buy link, https://fibonax.dev/macleaner . But the store is not activated: https://fibonax.lemonsqueezy.com/ returns 403 'This store has not been activated.' So it is unclear any sale can or did go through LS; the listed 'store that exists' is not a working store. affected unsure for that reason. Company home https://fibonax.com/ is the AI-context product."
+  },
+  {
+   "org": "Labyrinx-dev",
+   "real_code": "yes",
+   "own_use": "yes",
+   "description": "yes",
+   "use_label": "no",
+   "moved": "no",
+   "affected": "yes",
+   "notes": "use_label should be 'live' and website should not be null: https://labyrinx-dev.github.io/ is public and has LS buy links. Site offers a free Enterprise trial key until 31 Dec 2026."
+  },
+  {
+   "org": "Daeseon-AI-Factory",
+   "real_code": "yes",
+   "own_use": "yes",
+   "description": "yes",
+   "use_label": "yes",
+   "moved": "no",
+   "affected": "unsure",
+   "notes": "Public site https://jjan.daeseon.ai/shop offers a $4.99 'launch target price' Founder Pass with 'Checkout is hosted by Lemon Squeezy' (no LS link or script, so 'code' is right per definitions; website field should be that URL, not null). affected unsure: nothing shows a store is configured or live (test_mode defaults true; docs/launch-readiness.md lists setup steps 'before taking real money'). Description is loose: a 1v1 reveal-duel game, also playable against AI. Stripe code is legacy ad-free path."
+  },
+  {
+   "org": "Cozy-Watch",
+   "real_code": "yes",
+   "own_use": "yes",
+   "description": "yes",
+   "use_label": "yes",
+   "moved": "no",
+   "affected": "yes",
+   "notes": "Passes. Live buy link on shop.cozywatch.com, lemon.js on site, privacy page says checkout and license checks use Lemon Squeezy. https://www.cozywatch.com/ https://www.cozywatch.com/privacy/"
+  },
+  {
+   "org": "djinilabs",
+   "real_code": "yes",
+   "own_use": "yes",
+   "description": "yes",
+   "use_label": "yes",
+   "moved": "unsure",
+   "affected": "unsure",
+   "notes": "moved/affected: helpmaton.com and app.helpmaton.com resolve to a Sedo parking page, so the product appears offline although djinilabs.com still labels it Live and the LS store page still lists Subscribe and Credit. https://helpmaton.com/ https://app.helpmaton.com/ https://helpmaton.lemonsqueezy.com/ https://djinilabs.com/"
+  },
+  {
+   "org": "Melru-Software",
+   "real_code": "yes",
+   "own_use": "yes",
+   "description": "yes",
+   "use_label": "no",
+   "moved": "no",
+   "affected": "yes",
+   "notes": "use_label should be 'live', not 'store': spendenough.com (in config.js siteUrl) serves config.js with a Lemon Squeezy checkout link wired to the buy button. Website is missing from the row. Description is loose: it is a money/retirement spending scenario tool. https://spendenough.com/ https://spendenough.com/config.js"
+  },
+  {
+   "org": "GNTI-X",
+   "real_code": "yes",
+   "own_use": "unsure",
+   "description": "yes",
+   "use_label": "yes",
+   "moved": "unsure",
+   "affected": "unsure",
+   "notes": "own_use/affected/moved: no evidence Ledger is deployed or sold. README link gnti.tech/projects/ledger is 404, Ledger is not in the site's product list, and GNTI terms name Flutterwave, Paystack or Stripe, not Lemon Squeezy (terms are company-wide, so not proof of a switch). https://gnti.tech/projects/ledger https://gnti.tech/legal/terms https://gnti.tech/"
+  },
+  {
+   "org": "sailscastshq",
+   "real_code": "yes",
+   "own_use": "yes",
+   "description": "no",
+   "use_label": "yes",
+   "moved": "no",
+   "affected": "yes",
+   "notes": "description wrong: repo is sails-pay, a payments library for Sails apps with Lemon Squeezy, Paystack, Bachs and other adapters. The Boring JavaScript Stack is a different repo. https://github.com/sailscastshq/sails-pay https://github.com/sailscastshq/boring-stack . Listed website https://docs.sailscasts.com/pay/ returns 404; working page is https://docs.sailscasts.com/sails-pay/lemonsqueezy . affected applies only to users who chose the LS adapter."
+  },
+  {
+   "org": "light-cloud-com",
+   "real_code": "yes",
+   "own_use": "yes",
+   "description": "yes",
+   "use_label": "yes",
+   "moved": "no",
+   "affected": "yes",
+   "notes": "Passes with caveat. Kit default is Stripe; Lemon Squeezy is commented out, so only users who switched to it are affected. The SaaS starter in Light Cloud's template catalogue is a different, Stripe-only one, not this repo. https://github.com/light-cloud-com/starter-opensaas/blob/699f9b5ea52267c78c8e9b09adca3f23a2032f19/src/payment/paymentProcessor.ts https://templates.light-cloud.com/starters/saas/react-node-saas-starter"
+  },
+  {
+   "org": "lawones-cloud",
+   "real_code": "yes",
+   "own_use": "yes",
+   "description": "yes",
+   "use_label": "yes",
+   "moved": "no",
+   "affected": "unsure",
+   "notes": "affected: internal clone-for-every-app template, LS-only. No public evidence that any app built from it sells through LS (public pawdoc repo has no LS code). Checkout URL uses a generic 'store.lemonsqueezy.com' host. https://github.com/lawones-cloud/app-template https://github.com/lawones-cloud/pawdoc"
+  },
+  {
+   "org": "Ivula-Technologies",
+   "real_code": "yes",
+   "own_use": "unsure",
+   "description": "yes",
+   "use_label": "yes",
+   "moved": "no",
+   "affected": "unsure",
+   "notes": "own_use/affected: ProposalKit is 'Coming soon' with a waitlist, so it is not selling yet. Code bills via LS, but no public page names the billing provider (Stripe is named for client deposits only). Website missing from the row. https://www.ivulatechnologies.com/products/proposalkit/"
+  },
+  {
+   "org": "Loopxo",
+   "real_code": "yes",
+   "own_use": "unsure",
+   "description": "yes",
+   "use_label": "yes",
+   "moved": "unsure",
+   "affected": "unsure",
+   "notes": "The listed website is dead: loopxo.org and founderbox.loopxo.org return NXDOMAIN. No evidence the product is running or selling. https://dns.google/resolve?name=loopxo.org&type=A https://founderbox.loopxo.org/"
+  },
+  {
+   "org": "Dr-WELI",
+   "real_code": "yes",
+   "own_use": "unsure",
+   "description": "unsure",
+   "use_label": "yes",
+   "moved": "no",
+   "affected": "unsure",
+   "notes": "Shop is 'Opening soon'; products are preorder with no checkout_url, so there is no buy link and nothing sells through LS yet. LS is planned and named in the live policies page. Description implies a trading shop. affected: would need to pick another provider before opening, but no live sales to move. https://shop.wildwoohoo.com/ https://shop.wildwoohoo.com/policies/"
+  }
+ ]
+}
