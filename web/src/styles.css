@@ -27,7 +27,7 @@ nav { display: flex; gap: clamp(.9rem, 2vw, 1.75rem); }
 .top nav a { text-decoration: none; padding-block: .35rem; border-bottom: 2px solid transparent; color: var(--soft); }
 .top nav a:hover { color: var(--ink); } .top nav a[aria-current] { color: var(--ink); border-color: var(--ember); }
 footer { margin-top: 4rem; padding-block: 1.5rem 2.5rem; border-top: 1px solid var(--rule); color: var(--soft); font-size: .875rem; }
-footer p { max-width: 80ch; }
+footer p { max-width: 80ch; } footer p + p { margin-top: .6rem; }
 
 .intro { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 1.25rem clamp(2rem, 5vw, 5rem); align-items: end; padding-block: clamp(1.5rem, 4vw, 3.25rem) 2rem; }
 .intro h1 { font-size: clamp(1.75rem, 3.5vw, 3rem); letter-spacing: -0.028em; line-height: 1.08; }

@@ -3,6 +3,8 @@ import { meta } from "./data.ts";
 
 export const Out = ({ href, children, className }: { href: string; children: ReactNode; className?: string }) => <a href={href} className={className} target="_blank" rel="noreferrer">{children}</a>;
 
+export const CONTACT = "https://nischithnportfolio.vercel.app/#contact";
+
 export function Shell({ page, children }: { page: "radar" | "guide" | "method"; children: ReactNode }) {
   const link = (id: string, href: string, text: string) => <a href={href} aria-current={page === id ? "page" : undefined}>{text}</a>;
   return (
@@ -14,6 +16,7 @@ export function Shell({ page, children }: { page: "radar" | "guide" | "method"; 
       <main>{children}</main>
       <footer>
         <p>An independent project. Not connected to Lemon Squeezy, Stripe or any organisation listed. Company data from public GitHub code and <Out href="https://ecosyste.ms">ecosyste.ms</Out> (CC BY-SA 4.0), read on 27 December 2026. No emails or personal accounts are collected.</p>
+        <p>Made by <Out href={CONTACT}>Nischith N</Out>. To correct or remove a row, get in touch through that page.</p>
       </footer>
     </>
   );

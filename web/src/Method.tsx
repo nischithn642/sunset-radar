@@ -1,6 +1,6 @@
 import checkData from "../../data/check.json";
 import { has, leads, meta, SIGNALS } from "./data.ts";
-import { Out, Shell } from "./Shell.tsx";
+import { CONTACT, Out, Shell } from "./Shell.tsx";
 
 const checks = checkData as unknown as { summary: string; rows: [string, string][] };
 const n = (x: number) => x.toLocaleString("en");
@@ -86,6 +86,7 @@ export default function Method() {
               <li>Organisations only. No personal accounts, commit names or emails, even public ones. Organisation accounts that carry a person's own name were left out too.</li>
               <li>No send button, no automatic messages and no GitHub issues. <Out href="https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies">GitHub's rules</Out> ban unsolicited email and bulk promotion using its data. They do not clearly say whether a company list is allowed.</li>
               <li>Short code lines with a link to the source, never whole files.</li>
+              <li>An organisation that asks to be removed will be removed. <Out href={CONTACT}>Ask here</Out>.</li>
             </ul>
             <p>Signals found across the list: {SIGNALS.map((s) => `${s.label.toLowerCase()} ${leads.filter((l) => has(l, s.id)).length}`).join(", ")}.</p>
           </section>
