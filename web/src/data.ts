@@ -9,7 +9,7 @@ export const SIGNALS: { id: SignalId; plain: string; label: string; breaks: stri
   { id: "license", plain: "License key checks", label: "License API", breaks: "The code asks Lemon Squeezy whether a customer's license key is valid. Stripe's replacement has no license keys, so this needs a new home." },
   { id: "webhook", plain: "Payment alerts", label: "Webhook handler", breaks: "Lemon Squeezy sends this code a message when someone pays. A new provider sends different messages, so it has to be rewritten." },
   { id: "subscription", plain: "Subscriptions", label: "Subscription calls", breaks: "Plan changes, cancellations and renewals run through Lemon Squeezy and need to run somewhere else." },
-  { id: "api", plain: "Order and checkout requests", label: "Other API calls", breaks: "The code asks Lemon Squeezy for checkouts, orders or products. It has to ask the new provider instead." },
+  { id: "api", plain: "Orders and checkout", label: "Other API calls", breaks: "The code asks Lemon Squeezy for checkouts, orders or products. It has to ask the new provider instead." },
   { id: "sdk", plain: "Code library", label: "SDK package", breaks: "The product is built with a Lemon Squeezy library, which has to be swapped for another one." },
   { id: "overlay", plain: "Pop-up checkout", label: "Checkout overlay", breaks: "The pop-up checkout has to be replaced with a different one." },
   { id: "link", plain: "Buy buttons", label: "Checkout link", breaks: "Buy buttons open Lemon Squeezy pages. They do not redirect by themselves, so each one needs a new link." },
@@ -17,6 +17,8 @@ export const SIGNALS: { id: SignalId; plain: string; label: string; breaks: stri
 ];
 export const signal = (id: SignalId) => SIGNALS.find((s) => s.id === id)!;
 export const has = (l: Lead, id: SignalId) => l.signals.some((s) => s.id === id);
+/** How many teams on the list use any of these. */
+export const needs = (ids: SignalId[]) => leads.filter((l) => l.signals.some((s) => ids.includes(s.id))).length;
 const month = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 export const longDate = (iso: string) => { const [y, m, d] = iso.split("-").map(Number); return `${d} ${month[m - 1]} ${y}`; };
 export const countryName = (code: string) => new Intl.DisplayNames("en", { type: "region" }).of(code) ?? code;
@@ -39,9 +41,9 @@ export function opening(l: Lead): string {
   return l.use === "code" ? `${l.name} has Lemon Squeezy code in a public repository (${at}). ${l.store ? "It names a store that Lemon Squeezy lists as not activated, so it probably cannot take real payments yet." : "We could not confirm that it is in use."} Lemon Squeezy stops taking payments on 31 March 2027.` : text;
 }
 export const USE: Record<Lead["use"], { tag: string; why: string }> = {
-  live: { tag: "Seen on their website", why: "Their website links to Lemon Squeezy or loads its checkout." },
-  store: { tag: "Store is open", why: "The code names a Lemon Squeezy store, and that store is open." },
-  code: { tag: "Only seen in code", why: "The code is there, but nothing else confirms it is in use." },
+  live: { tag: "Seen on their website", why: "Their site links to Lemon Squeezy or loads its checkout." },
+  store: { tag: "Store is open", why: "The code names a store, and it is open." },
+  code: { tag: "Only seen in code", why: "Nothing else confirms it is in use." },
 };
 
 export type Work = "big" | "medium" | "small";

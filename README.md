@@ -14,7 +14,7 @@ This is an independent project. It is not connected to Lemon Squeezy, Stripe, Li
 
 | Page | What it does |
 |---|---|
-| The 100 teams (`/`) | A plain explanation, then 100 organisations split by sector, with search, dropdown filters, sorting, line-by-line proof and a CSV download |
+| The 100 teams (`/`) | A picture of the service and the 100 teams tied to it, then the list, with charts that filter it, search, sorting, line-by-line proof and a CSV download |
 | Switching guide (`/guide/`) | How to leave Lemon Squeezy, starting from what your code does. Five in-depth fixes: license keys, webhooks, subscriptions, checkout and buy links |
 | Method (`/method/`) | How the list was made, how often it is right, and what it cannot tell you |
 

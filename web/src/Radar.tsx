@@ -1,11 +1,13 @@
-import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { countryName, has, leads, longDate, opening, SECTORS, SIGNALS, signal, USE, WORK, workOf, type Lead } from "./data.ts";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
+import { More, Sure } from "./bits.tsx";
+import { countryName, has, leads, longDate, meta, opening, SECTORS, SIGNALS, signal, USE, WORK, workOf, type Lead } from "./data.ts";
 import { Hero } from "./Hero.tsx";
 import { Icon } from "./Icon.tsx";
+import { Field } from "./pictures.tsx";
 import { Horizon, Out, Shell } from "./Shell.tsx";
 import { fixFor } from "./fixes.ts";
 
-const PAGE = 20;
+const PAGE = 10;
 type Key = "sector" | "change" | "proof" | "work" | "country";
 type Option = { value: string; label: string; test: (l: Lead) => boolean };
 const countries = [...new Set(leads.flatMap((l) => l.country ?? []))].map((c) => ({ value: c, label: countryName(c), test: (l: Lead) => l.country === c })).sort((a, b) => a.label.localeCompare(b.label));
@@ -36,14 +38,6 @@ const find = (k: Key, v?: string) => FILTERS[k].options.find((o) => o.value === 
 const text = (l: Lead) => [l.name, l.org, l.what, l.sector, l.site, l.country && countryName(l.country), ...l.signals.map((s) => signal(s.id).plain)].join(" ").toLowerCase();
 const match = (l: Lead, picked: Picked, words: string[], skip?: Key) => KEYS.every((k) => k === skip || !picked[k] || find(k, picked[k])!.test(l)) && words.every((w) => text(l).includes(w));
 
-/** The facts worth knowing first. Each one is also a shortcut to the teams behind it. */
-const FACTS: { pick: Picked; text: string }[] = [
-  { pick: { proof: "confirmed" }, text: "are confirmed outside the code: on their website, or by an open store" },
-  { pick: { change: "license" }, text: "check customers' license keys through it, the hardest part to move" },
-  { pick: { country: "not-listed" }, text: "are in countries not on the list for Stripe's replacement service, so they have fewer options" },
-];
-
-const Sure = ({ l }: { l: Lead }) => <span className={`tag ${l.use === "code" ? "weak" : ""}`}>{l.use !== "code" && <Icon name="check" />}{USE[l.use].tag}</span>;
 function Effort({ l }: { l: Lead }) {
   const w = WORK[workOf(l)];
   return <span className="effort"><span className="steps" aria-hidden="true">{[1, 2, 3].map((n) => <i key={n} className={n <= w.bars ? "on" : undefined} />)}</span>{w.tag}</span>;
@@ -59,7 +53,19 @@ function Pick({ id, value, onChange, count }: { id: Key; value?: string; onChang
     </label>
   );
 }
-const More = ({ title, open, children }: { title: ReactNode; open?: boolean; children: ReactNode }) => <details open={open}><summary>{title}<Icon name="down" /></summary><div className="inside">{children}</div></details>;
+/** A bar chart that is also a filter. Bars are measured against the full list, so they shrink as filters narrow it. */
+function Bars({ id, value, onPick, count }: { id: Key; value?: string; onPick: (v: string) => void; count: (o: Option) => number }) {
+  const { label, options } = FILTERS[id];
+  const all = options.map((o) => ({ o, base: leads.filter(o.test).length })).filter(({ o }) => o.value !== "confirmed");
+  const max = Math.max(...all.map((x) => x.base));
+  if (id === "change") all.sort((a, b) => b.base - a.base);
+  return (
+    <div className={`chart ${id}`} role="group" aria-label={label}>
+      <h3>{label}</h3>
+      {all.map(({ o }) => { const n = count(o), on = value === o.value; return <button key={o.value} type="button" className={`is-${o.value}`} aria-pressed={on} disabled={!n && !on} onClick={() => onPick(on ? "" : o.value)}><span>{o.label}</span><i><i style={{ width: `${(n / max) * 100}%` }} /></i><b>{n}</b></button>; })}
+    </div>
+  );
+}
 
 function Team({ l }: { l: Lead }) {
   const [copied, setCopied] = useState(false);
@@ -75,24 +81,22 @@ function Team({ l }: { l: Lead }) {
       {l.site && <p className="visit"><Out href={l.site}>Visit website<Icon name="out" /></Out></p>}
       <dl className="key">
         <div><dt>How sure we are</dt><dd><Sure l={l} /><p>{USE[l.use].why}</p></dd></div>
-        <div><dt>Work to switch</dt><dd><Effort l={l} /><p>Our estimate from the public code.</p></dd></div>
+        <div><dt>Work to switch</dt><dd><Effort l={l} /><p>Our estimate.</p></dd></div>
       </dl>
       <h4>What has to change</h4>
       <div className="stack">
         {l.signals.map((s, i) => { const e = s.evidence[0]; return (
           <More key={s.id} open={i === 0} title={signal(s.id).plain}>
-            <p>{signal(s.id).breaks} <a href={fixFor(s.id)}>How to fix it</a>.</p>
             <Out href={e.url} className="code"><span className="path">{e.path}<em>:{e.line}</em></span><code>{e.code}</code></Out>
-            <p className="tech">{signal(s.id).label}, found in {s.files === 1 ? "1 file" : `${s.files} files`}.</p>
+            <p>{signal(s.id).breaks} <a href={fixFor(s.id)}>How to fix it</a></p>
           </More>
         ); })}
       </div>
-      <h4>Summary to share</h4>
-      <div className="say">
-        <p>{line}</p>
-        <button type="button" className="btn small" onClick={() => navigator.clipboard.writeText(line).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1600); })}>{copied ? "Copied" : "Copy summary"}</button>
-      </div>
-      <div className="stack">
+      <div className="stack rest">
+        <More title="Summary to share">
+          <p>{line}</p>
+          <button type="button" className="btn small" onClick={() => navigator.clipboard.writeText(line).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1600); })}>{copied ? "Copied" : "Copy summary"}</button>
+        </More>
         <More title="More about this team">
           <dl className="facts">
             <dt>Sector</dt><dd>{l.sector}</dd>
@@ -154,7 +158,6 @@ export default function Radar() {
   const clear = () => { setQuery(""); setPicked({}); };
   const active = KEYS.filter((k) => picked[k]);
   const current = shown.find((l) => l.org === open) ?? (narrow ? null : shown[0] ?? null);
-  const sector = count("sector");
 
   return (
     <Shell page="radar">
@@ -163,44 +166,41 @@ export default function Radar() {
 
       <section className="teams" id="teams">
         <h2>{leads.length} teams with Lemon Squeezy in their code</h2>
-        <p className="lead">Pick a team to see what has to change and the proof. A higher score means more work to switch and stronger proof.</p>
-        <ul className="known">
-          {FACTS.map((f) => { const [k, v] = Object.entries(f.pick)[0] as [Key, string]; const on = picked[k] === v; return (
-            <li key={v}><button type="button" aria-pressed={on} onClick={() => pick(k, on ? "" : v)}><b>{leads.filter(find(k, v)!.test).length}</b> {f.text}</button></li>
-          ); })}
-        </ul>
-
-        <div className="sectors" role="group" aria-label="Sector">
-          <button type="button" aria-pressed={!picked.sector} onClick={() => pick("sector", "")}>All sectors <span>{sector({ value: "", label: "", test: () => true })}</span></button>
-          {FILTERS.sector.options.map((o) => { const n = sector(o), on = picked.sector === o.value; return <button key={o.value} type="button" aria-pressed={on} disabled={!n && !on} onClick={() => pick("sector", on ? "" : o.value)}>{o.label} <span>{n}</span></button>; })}
+        <p className="lead">Pick a bar to filter the list.</p>
+        <div className="charts">
+          {(["change", "sector"] as const).map((k) => <Bars key={k} id={k} value={picked[k]} onPick={(v) => pick(k, v)} count={count(k)} />)}
+          <div>
+            {(["proof", "work"] as const).map((k) => <Bars key={k} id={k} value={picked[k]} onPick={(v) => pick(k, v)} count={count(k)} />)}
+          </div>
         </div>
+        <p className="limit"><b>Code is not proof of a sale.</b> {leads.filter((l) => l.use === "code").length} of {leads.length} rest on code alone, and nobody was contacted.</p>
 
         <div className="filters">
           <label className="field find"><span>Search</span><Icon name="search" /><input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Name, product or country" /></label>
           {KEYS.map((k) => <Pick key={k} id={k} value={picked[k]} onChange={(v) => pick(k, v)} count={count(k)} />)}
+          <label className="field sort"><span>Sort by</span><select value={sort} onChange={(e) => setSort(e.target.value)}>{Object.entries(SORTS).map(([k, s]) => <option key={k} value={k}>{s.label}</option>)}</select></label>
         </div>
 
         <div className="result">
           <p role="status">{active.length || words.length ? <><b>{found.length}</b> of {leads.length} teams match</> : <><b>{leads.length}</b> teams</>}</p>
           {active.map((k) => <button key={k} type="button" className="chip" aria-label={`Remove filter: ${find(k, picked[k])!.label}`} onClick={() => pick(k, "")}>{find(k, picked[k])!.label}<Icon name="close" /></button>)}
           {(active.length > 0 || words.length > 0) && <button type="button" className="plain" onClick={clear}>Clear all</button>}
-          <label className="sort">Sort by <select value={sort} onChange={(e) => setSort(e.target.value)}>{Object.entries(SORTS).map(([k, s]) => <option key={k} value={k}>{s.label}</option>)}</select></label>
           <a className="csv" href="/leads.csv" download>Download all (CSV)</a>
         </div>
 
         <div className="board">
           <div>
             {found.length > 0 && <table className="list">
-              <thead><tr><th scope="col">Team</th><th scope="col" className="c-sector">Sector</th><th scope="col">What has to change</th><th scope="col">How sure we are</th><th scope="col">Work</th><th scope="col" className="r">Score</th></tr></thead>
+              <thead><tr><th scope="col">Team</th><th scope="col" className="c-sector">Sector</th><th scope="col">What has to change</th><th scope="col">How sure we are</th><th scope="col">Work</th><th scope="col" className="r" title="Higher means more work to switch and stronger proof">Score</th></tr></thead>
               <tbody>
                 {shown.map((l) => {
-                  const on = current?.org === l.org, rest = l.signals.length - 2;
+                  const on = current?.org === l.org, rest = l.signals.length - 1;
                   return (
                     <Fragment key={l.org}>
                       <tr className={on ? "on" : undefined} onClick={() => setOpen(on && narrow ? null : l.org)}>
                         <th scope="row"><button type="button" aria-expanded={narrow ? on : undefined} aria-current={!narrow && on ? "true" : undefined}>{l.name}</button><span className="what">{l.what}</span></th>
                         <td className="c-sector">{l.sector}</td>
-                        <td className="c-change">{l.signals.slice(0, 2).map((s, i) => (i ? signal(s.id).plain.toLowerCase() : signal(s.id).plain)).join(", ")}{rest > 0 && <span> and {rest} more</span>}</td>
+                        <td className="c-change">{signal(l.signals[0].id).plain}{rest > 0 && <span> and {rest} more</span>}</td>
                         <td className="c-sure"><Sure l={l} /></td>
                         <td className="c-work"><Effort l={l} /></td>
                         <td className="r c-score">{l.score}</td>
@@ -216,7 +216,12 @@ export default function Radar() {
           </div>
           {!narrow && current && <div className="side" ref={panel}><Team key={current.org} l={current} /></div>}
         </div>
-        <p className="caveat">Being on this list means public code refers to Lemon Squeezy. It does not prove the team still sells through it. <a href="/method/">See how the list was made and checked</a>.</p>
+      </section>
+
+      <section className="found">
+        <h2>From {meta.funnel.candidates.toLocaleString("en")} projects to {leads.length} teams</h2>
+        <p className="lead">Each dot is one public project. <a href="/method/">See how we checked them</a></p>
+        <Field steps={[[meta.funnel.candidates, "found by search"], [meta.funnel.orgRepos, "active and run by an organisation"], [meta.funnel.withCode, "with real Lemon Squeezy code"], [leads.length, "teams on the list"]]} />
       </section>
     </Shell>
   );

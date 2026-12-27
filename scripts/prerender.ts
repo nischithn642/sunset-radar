@@ -29,7 +29,9 @@ function toHtml(md: string) {
     },
   } });
   const html = (m.parse(md) as string).replace(/<table>/g, '<div class="scroll"><table>').replace(/<\/table>/g, "</table></div>").replace(/<th>/g, '<th scope="col">');
-  return { html, toc };
+  // Each part folds, with the first one open, so the page starts as a short list of steps.
+  const folded = html.split(/(?=<h2 )/).filter((x) => x.trim()).map((part, i) => part.replace(/^(<h2 .*?<\/h2>)([\s\S]*)$/, (_, h: string, rest: string) => `<details${i ? "" : " open"}><summary>${h}</summary><div>${rest}</div></details>`)).join("");
+  return { html: folded, toc };
 }
 for (const f of FIXES) {
   const { html, toc } = toHtml(reference(f.slug).replace(/^# .*\n+/, ""));

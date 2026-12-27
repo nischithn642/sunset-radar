@@ -5,5 +5,19 @@ const PATHS = {
   out: "M6 3.5H3.5v9h9V10M9 3h4v4M13 3L7.5 8.5",
   download: "M8 2v7.5M4.8 6.6 8 9.8l3.2-3.2M3 13h10",
   check: "M3 8.5l3.2 3.2L13 5",
+  next: "M3 8h10M9.5 4.5 13 8l-3.5 3.5",
+  key: "M8 7.9l5.6-5.6M11 5l2 2M5.7 13.4a3.1 3.1 0 1 0 0-6.2 3.1 3.1 0 0 0 0 6.2Z",
+  bell: "M4 11.3V7.2a4 4 0 0 1 8 0v4.1l1.2 1.4H2.8ZM6.8 14.6h2.4M8 3.2V1.8",
+  repeat: "M3 7a5.1 5.1 0 0 1 9.2-2.2l1.3 1.4M13.6 2.8v3.5h-3.5M13 9a5.1 5.1 0 0 1-9.2 2.2L2.5 9.8M2.4 13.2V9.7h3.5",
+  cart: "M1.6 2.6h2l1.7 7.6h6.8l1.7-5.4H4.1M6.2 13.4h.01M11.3 13.4h.01",
+  link: "M6.7 9.3a2.7 2.7 0 0 0 3.8 0l2.4-2.4a2.7 2.7 0 0 0-3.8-3.8l-.9.9M9.3 6.7a2.7 2.7 0 0 0-3.8 0L3.1 9.1a2.7 2.7 0 0 0 3.8 3.8l.9-.9",
+  building: "M3 14V2.4h7V14M10 6.4h3V14M1.5 14h13M5.6 5.4h1.8M5.6 8.2h1.8M5.6 11h1.8",
+  code: "M5.5 4.4 2 8l3.5 3.6M10.5 4.4 14 8l-3.5 3.6",
+  globe: "M8 14A6 6 0 1 0 8 2a6 6 0 0 0 0 12ZM2 8h12M8 2c2 1.7 2.6 3.8 2.6 6S10 12.3 8 14c-2-1.7-2.6-3.8-2.6-6S6 3.7 8 2",
+  shop: "M2.4 6.6 3.6 2.5h8.8l1.2 4.1c0 2-2.8 2-2.8 0 0 2-2.8 2-2.8 0 0 2-2.8 2-2.8 0 0 2-2.8 2-2.8 0M3.4 8.6V14h9.2V8.6",
+  eye: "M1.5 8S4 3.6 8 3.6 14.5 8 14.5 8 12 12.4 8 12.4 1.5 8 1.5 8ZM8 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z",
+  phone: "M4.8 1.8h6.4v12.4H4.8ZM7.2 12h1.6",
+  gear: "M2 4.6h7M12 4.6h2M2 11.4h2M7 11.4h7M10.5 6.4a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6ZM5.5 13.2a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6Z",
+  mail: "M1.8 3.4h12.4v9.2H1.8ZM2.2 4l5.8 4.8L13.8 4",
 };
-export const Icon = ({ name }: { name: keyof typeof PATHS }) => <svg className={`icon ${name}`} viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d={PATHS[name]} fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>;
+export const Icon = ({ name }: { name: keyof typeof PATHS }) => <svg className={`icon i-${name}`} viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d={PATHS[name]} fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>;

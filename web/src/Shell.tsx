@@ -11,12 +11,12 @@ export function Shell({ page, children }: { page: "radar" | "guide" | "method"; 
     <>
       <header className="top">
         <a className="mark" href="/"><img src="/icon.svg" alt="" width="22" height="22" />Sunset Radar</a>
-        <nav aria-label="Pages">{link("radar", "/", "The 100 teams")}{link("guide", "/guide/", "Switching guide")}{link("method", "/method/", "How we made it")}</nav>
+        <nav aria-label="Pages">{link("radar", "/", "Teams")}{link("guide", "/guide/", "Guide")}{link("method", "/method/", "How we made it")}</nav>
       </header>
       <main>{children}</main>
       <footer>
-        <p>An independent project. Not connected to Lemon Squeezy, Stripe or any organisation listed. Company data from public GitHub code and <Out href="https://ecosyste.ms">ecosyste.ms</Out> (CC BY-SA 4.0), read on 27 December 2026. No emails or personal accounts are collected.</p>
-        <p>Made by <Out href={CONTACT}>Nischith N</Out>. To correct or remove a row, get in touch through that page.</p>
+        <p>An independent project, not connected to Lemon Squeezy, Stripe or any team listed. Data from public GitHub code and <Out href="https://ecosyste.ms">ecosyste.ms</Out> (CC BY-SA 4.0), 27 December 2026. No emails or personal accounts.</p>
+        <p>Made by <Out href={CONTACT}>Nischith N</Out>. Ask there to correct or remove a row.</p>
       </footer>
     </>
   );
