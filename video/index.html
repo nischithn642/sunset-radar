@@ -44,7 +44,7 @@
   #pill span { position: absolute; right: 62px; top: 44px; font-size: 108px; font-weight: 660; letter-spacing: -.04em; line-height: 1.1; font-variant-numeric: tabular-nums; text-shadow: 0 2px 22px rgba(70,14,10,.45); }
   #track { position: absolute; inset: 0; border-radius: 105px; box-shadow: 0 0 0 2px rgba(255,226,196,.16); }
   .flip { left: 760px; top: 150px; width: 1180px; height: 806px; transform-style: preserve-3d; }
-  .face { inset: 0; backface-visibility: hidden; padding: 20px; } .face img { left: 20px; top: 20px; width: 1140px; height: 766px; border-radius: 18px; }
+  .face { inset: 0; backface-visibility: hidden; padding: 20px; } .win { left: 20px; top: 20px; width: 1140px; height: 766px; border-radius: 18px; overflow: hidden; } .win img { left: 0; top: 0; width: 1140px; }
   .left { left: 110px; width: auto; text-align: left; font-size: 96px; }
   #ask { left: 330px; top: 470px; width: 1260px; height: 330px; opacity: 0; } #ask > * { position: absolute; }
   #doc { left: 44px; top: 42px; height: 104px; padding: 0 40px 0 30px; display: flex; align-items: center; gap: 22px; border-radius: 22px; background: #fbf8ff; color: #231d3f; font: 400 37px/1 "Mono", monospace; box-shadow: 0 20px 50px rgba(8,3,18,.45); white-space: nowrap; }
@@ -79,8 +79,8 @@
   <div class="t small" id="e1" style="top:654px;font-size:60px"><span class="lit">code lines checked against GitHub. All match.</span></div>
 
   <div class="stage" id="site"><div class="flip" id="flip">
-    <div class="face glass" style="transform:rotateY(0deg)"><img src="assets/shots/list.jpg" alt=""><img id="sector" src="assets/shots/sector.jpg" alt="" style="opacity:0"></div>
-    <div class="face glass" style="transform:rotateY(180deg)"><img src="assets/shots/guide2.jpg" alt=""></div>
+    <div class="face glass" style="transform:rotateY(0deg)"><div class="win"><div id="page"><img src="assets/shots/page.jpg" alt=""><img id="sector" src="assets/shots/sector.jpg" alt="" style="top:737.2px;opacity:0"></div></div></div>
+    <div class="face glass" style="transform:rotateY(180deg)"><div class="win"><img src="assets/shots/fix.jpg" alt=""></div></div>
   </div></div>
   <div class="t left" id="f1" style="top:400px"><span class="lit">Browse them</span><br><span class="lit">by sector</span></div>
   <div class="t left" id="f2" style="top:400px"><span class="lit">Then learn</span><br><span class="lit">how to switch</span></div>
