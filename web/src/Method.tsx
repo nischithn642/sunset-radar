@@ -47,6 +47,8 @@ export default function Method() {
                 <tr><th scope="row">Another alternative in code</th><td>Minus 10</td><td>Paddle, Polar, Creem, Dodo, Freemius or Gumroad in the same code can mean the move has begun.</td></tr>
               </tbody>
             </table></div>
+            <p>The work label comes from the first row: big is 28 points or more, medium is 14 to 27, and small is under 14. It is an estimate from public code, not a quote.</p>
+            <p>Sectors are Claude's sort, based on each one-line description. Some teams could fit two, and each is in one.</p>
           </section>
           <section id="right">
             <h2>How often it is right</h2>
@@ -88,7 +90,7 @@ export default function Method() {
               <li>Short code lines with a link to the source, never whole files.</li>
               <li>An organisation that asks to be removed will be removed. <Out href={CONTACT}>Ask here</Out>.</li>
             </ul>
-            <p>Signals found across the list: {SIGNALS.map((s) => `${s.label.toLowerCase()} ${leads.filter((l) => has(l, s.id)).length}`).join(", ")}.</p>
+            <p>Kinds of use found across the list: {SIGNALS.map((s) => `${s.label.toLowerCase()} ${leads.filter((l) => has(l, s.id)).length}`).join(", ")}.</p>
           </section>
         </div>
       </div>

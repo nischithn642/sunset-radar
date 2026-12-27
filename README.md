@@ -12,8 +12,8 @@ This is an independent project. It is not connected to Lemon Squeezy, Stripe, Li
 
 | Page | What it does |
 |---|---|
-| Ranked list (`/`) | 100 organisations with search, filters, line-by-line proof and a CSV download |
-| Migration guide (`/guide/`) | How to leave Lemon Squeezy, starting from what your code does. Includes who can prepare each step and who must approve it |
+| The 100 teams (`/`) | A plain explanation, then 100 organisations split by sector, with search, dropdown filters, sorting, line-by-line proof and a CSV download |
+| Switching guide (`/guide/`) | How to leave Lemon Squeezy, starting from what your code does. Includes who can prepare each step and who must approve it |
 | Method (`/method/`) | How the list was made, how often it is right, and what it cannot tell you |
 
 ## Result

@@ -4,15 +4,16 @@ export type { Lead };
 export type SignalId = Lead["signals"][number]["id"];
 export const { meta, leads } = raw as unknown as { meta: { target: { name: string; shutdown: string; startBy: string; notice: string }; asOf: string; funnel: Record<string, number> }; leads: Lead[] };
 
-export const SIGNALS: { id: SignalId; short: string; label: string; breaks: string }[] = [
-  { id: "license", short: "License keys", label: "License API", breaks: "The code asks Lemon Squeezy whether a license key is valid. That answer goes away, and Stripe's replacement has no license keys." },
-  { id: "webhook", short: "Webhooks", label: "Webhook handler", breaks: "Payment events will come from another provider, with new names and a new signature check." },
-  { id: "subscription", short: "Subscriptions", label: "Subscription calls", breaks: "Plan changes, cancellations and renewals run through the old API." },
-  { id: "api", short: "API calls", label: "Other API calls", breaks: "Checkouts, orders or products are requested from an API that is going away." },
-  { id: "sdk", short: "SDK", label: "SDK package", breaks: "A Lemon Squeezy library is a direct dependency and has to be replaced." },
-  { id: "overlay", short: "Overlay", label: "Checkout overlay", breaks: "The pop-up checkout script has to be replaced with another checkout." },
-  { id: "link", short: "Buy links", label: "Checkout link", breaks: "Buy buttons point at Lemon Squeezy pages. They do not redirect by themselves." },
-  { id: "config", short: "Settings", label: "Settings", breaks: "Environment settings name Lemon Squeezy keys and need new ones." },
+/** plain: words for any reader. label: the technical name, shown beside the code. */
+export const SIGNALS: { id: SignalId; plain: string; label: string; breaks: string }[] = [
+  { id: "license", plain: "License key checks", label: "License API", breaks: "The code asks Lemon Squeezy whether a customer's license key is valid. Stripe's replacement has no license keys, so this needs a new home." },
+  { id: "webhook", plain: "Payment alerts", label: "Webhook handler", breaks: "Lemon Squeezy sends this code a message when someone pays. A new provider sends different messages, so it has to be rewritten." },
+  { id: "subscription", plain: "Subscriptions", label: "Subscription calls", breaks: "Plan changes, cancellations and renewals run through Lemon Squeezy and need to run somewhere else." },
+  { id: "api", plain: "Order and checkout requests", label: "Other API calls", breaks: "The code asks Lemon Squeezy for checkouts, orders or products. It has to ask the new provider instead." },
+  { id: "sdk", plain: "Code library", label: "SDK package", breaks: "The product is built with a Lemon Squeezy library, which has to be swapped for another one." },
+  { id: "overlay", plain: "Pop-up checkout", label: "Checkout overlay", breaks: "The pop-up checkout has to be replaced with a different one." },
+  { id: "link", plain: "Buy buttons", label: "Checkout link", breaks: "Buy buttons open Lemon Squeezy pages. They do not redirect by themselves, so each one needs a new link." },
+  { id: "config", plain: "Account settings", label: "Settings", breaks: "The settings hold Lemon Squeezy account keys and IDs, which need new values." },
 ];
 export const signal = (id: SignalId) => SIGNALS.find((s) => s.id === id)!;
 export const has = (l: Lead, id: SignalId) => l.signals.some((s) => s.id === id);
@@ -37,4 +38,18 @@ export function opening(l: Lead): string {
   // Without a live page or an open store, say only what the code shows.
   return l.use === "code" ? `${l.name} has Lemon Squeezy code in a public repository (${at}). ${l.store ? "It names a store that Lemon Squeezy lists as not activated, so it probably cannot take real payments yet." : "We could not confirm that it is in use."} Lemon Squeezy stops taking payments on 31 March 2027.` : text;
 }
-export const USE: Record<Lead["use"], string> = { live: "Seen on their live site", store: "Store is open", code: "Code only" };
+export const USE: Record<Lead["use"], { tag: string; why: string }> = {
+  live: { tag: "Seen on their website", why: "Their website links to Lemon Squeezy or loads its checkout." },
+  store: { tag: "Store is open", why: "The code names a Lemon Squeezy store, and that store is open." },
+  code: { tag: "Only seen in code", why: "The code is there, but nothing else confirms it is in use." },
+};
+
+export type Work = "big" | "medium" | "small";
+/** Three even-sized groups of the 0 to 40 work points. An estimate from public code, not a quote. */
+export const workOf = (l: Lead): Work => (l.parts.work >= 28 ? "big" : l.parts.work >= 14 ? "medium" : "small");
+export const WORK: Record<Work, { tag: string; bars: number }> = { big: { tag: "Big", bars: 3 }, medium: { tag: "Medium", bars: 2 }, small: { tag: "Small", bars: 1 } };
+
+const count = (f: (l: Lead) => boolean) => leads.filter(f).length;
+export const NOT_CLEAR = "Not clear";
+export const SECTORS = [...new Set(leads.map((l) => l.sector))].map((name) => ({ name, n: count((l) => l.sector === name) }))
+  .sort((a, b) => Number(a.name === NOT_CLEAR) - Number(b.name === NOT_CLEAR) || b.n - a.n || a.name.localeCompare(b.name));

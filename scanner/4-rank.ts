@@ -1,5 +1,5 @@
 // Step 4. Score the reviewed organisations and write the public files.
-// Input: scanned code, live-site checks and data/review.json (a read-through of every organisation).
+// Input: scanned code, live-site checks, data/review.json (a read-through of every organisation) and data/sectors.json.
 import { createHash } from "node:crypto";
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -13,7 +13,7 @@ import type { Org, Repo, Scan } from "./2-scan.ts";
 type Row = { repo: Repo; org: Org; scan: Scan };
 type Review = { class: "product" | "kit" | "connector" | "vendor" | "unclear" | "person"; note?: string; name?: string; what?: string; repo?: string; site?: string; country?: string };
 export type Lead = {
-  rank: number; org: string; name: string; what: string; class: "product" | "kit"; site: string | null; country: string | null; stripeRoute: "listed" | "not-listed" | "unknown";
+  rank: number; org: string; name: string; what: string; sector: string; class: "product" | "kit"; site: string | null; country: string | null; stripeRoute: "listed" | "not-listed" | "unknown";
   repo: string; commit: string; stars: number; pushed: string; otherRepos: number;
   score: number; parts: { work: number; proof: number; activity: number; options: number; size: number; moving: number };
   live: { url: string; kind: "page" | "script"; match: string } | null; siteUp: boolean; others: string[];
@@ -57,6 +57,7 @@ if (import.meta.main) {
   const missing = [...byOrg.keys()].filter((o) => !review[o]);
   if (missing.length) console.log(`not reviewed yet (${missing.length}): ${missing.join(", ")}`);
 
+  const sectorOf = new Map(Object.entries(readJson<Record<string, string[]>>("data/sectors.json")).flatMap(([name, orgs]) => orgs.map((o) => [o, name] as const)));
   const leads: Lead[] = [], testsOnly: string[] = [], noStore: string[] = [];
   for (const [login, rs] of byOrg) {
     const v = review[login];
@@ -76,7 +77,7 @@ if (import.meta.main) {
     if (!store && !live && main.scan.hits.stores.length) { noStore.push(login); continue; }
     const s = score({ work: work(main.scan), live, siteUp, store: storeOpen ? store : null, pushed: main.repo.pushed, stripeRoute, license: !!real(main.scan.hits, "license"), stars: main.repo.stars, others: main.scan.hits.others });
     leads.push({
-      rank: 0, org: login, name: v.name ?? main.org.name ?? login, what: v.what ?? main.repo.description ?? "", class: v.class, site: urls[0]?.href ?? null, country, stripeRoute,
+      rank: 0, org: login, name: v.name ?? main.org.name ?? login, what: v.what ?? main.repo.description ?? "", sector: sectorOf.get(login) ?? "Not clear", class: v.class, site: urls[0]?.href ?? null, country, stripeRoute,
       repo: main.repo.repo, commit: main.scan.sha ?? "HEAD", stars: main.repo.stars, pushed: main.repo.pushed, otherRepos: rs.length - 1, ...s, live, siteUp, others: main.scan.hits.others, use: live ? "live" : storeOpen ? "store" : "code", store, storeOpen,
       signals: SIGNALS.flatMap(({ id }) => { const h = real(main.scan.hits, id); // Best line first: one that names the store, then real use, then a line that only reads a setting.
       const named = (e: Evidence) => (store && e.code.toLowerCase().includes(`${store}.lemonsqueezy.com`) ? 0 : id !== "config" && (onlySetting(e.code) || onlyInTests(e.path)) ? 2 : 1); return h ? [{ id, files: h.files, evidence: h.evidence.toSorted((a, b) => named(a) - named(b)).slice(0, 2).map((e) => ({ ...e, url: `https://github.com/${main.repo.repo}/blob/${main.scan.sha ?? "HEAD"}/${e.path.split("/").map(encodeURIComponent).join("/")}#L${e.line}` })) }] : []; }),
@@ -91,10 +92,12 @@ if (import.meta.main) {
   writeJson("data/leads.json", { meta, leads: top });
 
   const q = (s: unknown) => `"${String(s ?? "").replace(/"/g, '""').replace(/^([=+\-@])/, "'$1")}"`;
-  const head = ["rank", "organisation", "what_it_does", "website", "score", "proof_of_use", "seen_on_live_site", "country", "stripe_managed_payments_lists_country", "code_uses", "repository", "proof_line", "last_push"];
-  const csv = [head.join(","), ...top.map((l) => [l.rank, l.name, l.what, l.site, l.score, { live: "Lemon Squeezy on live site", store: "own store is open", code: "integration code only" }[l.use], l.live?.url ?? "no", l.country ?? "unknown", { listed: "yes", "not-listed": "no", unknown: "unknown" }[l.stripeRoute], l.signals.map((s) => SIGNALS.find((x) => x.id === s.id)!.label).join("; "), `https://github.com/${l.repo}`, l.signals[0]?.evidence[0]?.url, l.pushed].map(q).join(","))].join("\n");
+  const head = ["rank", "organisation", "what_it_does", "sector", "website", "score", "proof_of_use", "seen_on_live_site", "country", "stripe_managed_payments_lists_country", "code_uses", "repository", "proof_line", "last_push"];
+  const csv = [head.join(","), ...top.map((l) => [l.rank, l.name, l.what, l.sector, l.site, l.score, { live: "Lemon Squeezy on live site", store: "own store is open", code: "integration code only" }[l.use], l.live?.url ?? "no", l.country ?? "unknown", { listed: "yes", "not-listed": "no", unknown: "unknown" }[l.stripeRoute], l.signals.map((s) => SIGNALS.find((x) => x.id === s.id)!.label).join("; "), `https://github.com/${l.repo}`, l.signals[0]?.evidence[0]?.url, l.pushed].map(q).join(","))].join("\n");
   writeFileSync(join(ROOT, "data", "leads.csv"), "\uFEFF" + csv);
   console.log(meta.funnel);
+  const unsorted = top.filter((l) => !sectorOf.has(l.org)).map((l) => l.org);
+  if (unsorted.length) console.log(`no sector yet, add to data/sectors.json: ${unsorted.join(", ")}`);
   if (noStore.length) console.log(`store address does not exist, dropped: ${noStore.join(", ")}`);
   if (testsOnly.length) console.log(`only in test files, dropped: ${testsOnly.join(", ")}`);
   console.log(`${top.length} leads | own store open ${top.filter((l) => l.use === "store").length} | live on site ${top.filter((l) => l.live).length} | license API ${top.filter((l) => l.signals.some((s) => s.id === "license")).length} | country not on Stripe's list ${top.filter((l) => l.stripeRoute === "not-listed").length} | score ${top.at(-1)?.score}-${top[0]?.score}`);

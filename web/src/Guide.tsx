@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from "react";
+import type { SignalId } from "./data.ts";
 import { Horizon, Out, Shell } from "./Shell.tsx";
 
 const LS = "https://docs.lemonsqueezy.com/migration";
@@ -37,8 +38,9 @@ Read the provider's current docs before naming any API field. Never ask me to pa
 
 const parts: [string, string][] = [["dates", "Dates, worked backwards"], ["find", "Find it in your code"], ["choose", "Choose where to go"], ["change", "Change the code"], ["who", "Who can do what"], ["switch", "Switch without double charging"], ["prompt", "Prompt for a coding agent"], ["done", "Before you call it done"]];
 
-function Change({ title, who, children }: { title: string; who: ReactNode; children: ReactNode }) {
-  return <><h3>{title}</h3><p>{who}</p>{children}</>;
+/** ids: the kinds of change on the ranked list that this part fixes. The list links here. */
+function Change({ title, who, ids, children }: { title: string; who: ReactNode; ids: SignalId[]; children: ReactNode }) {
+  return <>{ids.map((id) => <span key={id} id={`fix-${id}`} className="anchor" />)}<h3>{title}</h3><p>{who}</p>{children}</>;
 }
 
 export default function Guide() {
@@ -98,12 +100,12 @@ export default function Guide() {
           <section id="change">
             <h2>Change the code</h2>
             <p>Do only the parts your search found. They are in order of how much time they need.</p>
-            <Change title="License checks" who={<><Eng /> writes it. Start this first.</>}>
+            <Change ids={["license"]} title="License checks" who={<><Eng /> writes it. Start this first.</>}>
               <p>Move the check to an address you own, and release that update early. Behind the address, keep the same keys, activation limits and activation IDs. Lemon Squeezy says that if your service <Out href={`${LS}/digital-fulfillment`}>matches its License API</Out>, the app only needs a new base address.</p>
               <Block text={LICENSE} />
               <p>Decide what happens when the check fails. An app that locks people out because a server is gone will lock out everyone who has not updated.</p>
             </Change>
-            <Change title="Webhooks" who={<><Eng /> writes it and approves it.</>}>
+            <Change ids={["webhook"]} title="Webhooks" who={<><Eng /> writes it and approves it.</>}>
               <p>Add a second handler. Keep the Lemon Squeezy one running until the last subscription has moved. The matches are close, not exact.</p>
               <div className="scroll"><table>
                 <thead><tr><th scope="col">Lemon Squeezy</th><th scope="col">Stripe</th><th scope="col">Paddle</th></tr></thead>
@@ -121,14 +123,15 @@ export default function Guide() {
                 <li><b>The same event can arrive twice.</b> Save the event ID and skip repeats, or a customer may get two keys.</li>
               </ul>
             </Change>
-            <Change title="Subscription calls" who={<><Eng /></>}>
+            <Change ids={["subscription"]} title="Subscription calls" who={<><Eng /></>}>
               <p>Keep the Lemon Squeezy and new IDs in separate columns. Add a column that says who bills this customer. Send plan changes and cancellations to that provider only.</p>
             </Change>
-            <Change title="Creating a checkout" who={<><Eng /> changes the call. <Team /> tests it.</>}>
+            <Change ids={["api", "sdk", "config"]} title="Creating a checkout" who={<><Eng /> changes the call. <Team /> tests it.</>}>
               <p>This is the Stripe version. <Out href="https://docs.stripe.com/payments/managed-payments/update-checkout.md">Stripe asks for</Out> API version <code>2025-03-31.basil</code> or later.</p>
               <Block text={CHECKOUT} />
+              <p>In the same change, remove the Lemon Squeezy library and replace its keys and IDs in your settings with the new provider's.</p>
             </Change>
-            <Change title="Buy links and the pop-up checkout" who={<><Team /> can prepare it. <Eng /> approves the merge.</>}>
+            <Change ids={["link", "overlay"]} title="Buy links and the pop-up checkout" who={<><Team /> can prepare it. <Eng /> approves the merge.</>}>
               <p>Remove <code>lemon.js</code> and the <code>lemonsqueezy-button</code> class. Replace each link with the new one. Put the links in one file so the next change is one edit.</p>
             </Change>
           </section>
