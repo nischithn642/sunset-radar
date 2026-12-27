@@ -5,3 +5,8 @@ cache/
 .DS_Store
 # Private interview notes
 PITCH.md
+
+# Sound effects may be used in the film but not shared as files. See video/README.md
+video/assets/audio/
+video/renders/
+video/.hyperframes/

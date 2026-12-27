@@ -1,10 +1,12 @@
 # Sunset Radar
 
-**Who has to switch vendors, and by when?** Sunset Radar reads public GitHub code, finds organisations that still use a service with a shutdown date, and ranks them. Every row links to the exact line of code.
+[![A 29-second film: when a service shuts down, Sunset Radar finds the teams still using it, shows the line of code as proof, and explains how to switch.](video/launch.webp)](video/launch.mp4)
 
-The first target is **Lemon Squeezy**, a payments service for software sellers. It [stops processing payments on 31 March 2027](https://docs.lemonsqueezy.com/migration) and says no extensions will be given.
+**When a service shuts down, who still uses it?** Sunset Radar reads public GitHub code, finds the teams that have to switch, shows the exact line of code as proof, and explains how to do it.
 
-Live site: https://sunset-radar-lake.vercel.app
+The first service it covers is **Lemon Squeezy**, which small software companies use to sell online. It [stops processing payments on 31 March 2027](https://docs.lemonsqueezy.com/migration) and says no extensions will be given. The same steps work for other services, but no other one has been added yet.
+
+**Live site:** https://sunset-radar-lake.vercel.app · **[Watch the film with sound](video/launch.mp4)**
 
 This is an independent project. It is not connected to Lemon Squeezy, Stripe, LightSprint or any organisation on the list.
 
@@ -13,8 +15,37 @@ This is an independent project. It is not connected to Lemon Squeezy, Stripe, Li
 | Page | What it does |
 |---|---|
 | The 100 teams (`/`) | A plain explanation, then 100 organisations split by sector, with search, dropdown filters, sorting, line-by-line proof and a CSV download |
-| Switching guide (`/guide/`) | How to leave Lemon Squeezy, starting from what your code does. Includes who can prepare each step and who must approve it |
+| Switching guide (`/guide/`) | How to leave Lemon Squeezy, starting from what your code does. Five in-depth fixes: license keys, webhooks, subscriptions, checkout and buy links |
 | Method (`/method/`) | How the list was made, how often it is right, and what it cannot tell you |
+
+## Give the guide to your AI
+
+The five fixes also come as a skill that coding tools can use. It searches your project, writes a plan, then changes one part at a time. It stops for your approval before anything that touches money or customers, and it never needs a live key to make the plan.
+
+```
+npx skills add https://sunset-radar-lake.vercel.app
+```
+
+Then ask your tool to "plan our move off Lemon Squeezy". The installer needs Node 22.20 or newer.
+
+| Form | For | Where |
+|---|---|---|
+| Skill | Claude Code, Codex, Cursor and others | The command above, or [the zip](https://sunset-radar-lake.vercel.app/ai/leave-lemon-squeezy-skill.zip) |
+| One Markdown file | Any AI tool | [leave-lemon-squeezy.md](https://sunset-radar-lake.vercel.app/ai/leave-lemon-squeezy.md) |
+| Pages | People | [The switching guide](https://sunset-radar-lake.vercel.app/guide/) |
+
+All three are made from one folder, [`skills/leave-lemon-squeezy/`](skills/leave-lemon-squeezy/), so they cannot disagree. It also holds code to start from:
+
+- `find.mjs` lists every use of Lemon Squeezy in a project, and hides keys.
+- `license-server.mjs` answers like Lemon Squeezy's license service, so an app only needs a new address.
+- `billing.mjs` turns four companies' subscriptions into one shape, with one rule for who has access.
+- `export-licenses.mjs` and `send-test-event.mjs` copy keys out and test a webhook.
+
+**What was tested:** 24 automated tests with made-up data. A separate AI agent also used the skill on a copy of [Lemon Squeezy's own Next.js example](https://github.com/lmsqueezy/nextjs-billing), without a network. It finished the webhook step, and it found real faults in the skill: the search counted the skill's own files, missed some webhook code, and a template lost the user ID. Those are fixed. That trial has not been repeated since.
+
+**What was not tested:** nothing has run against a live store, a live payment account or a real move. Read the code before you use it.
+
+Why a skill and not an MCP server? A server is useful for live data. This is a one-time job with fixed steps, so a server would add something to run and trust, for no gain.
 
 ## Result
 
@@ -126,10 +157,12 @@ Nine shutdowns were compared. Lemon Squeezy had the best mix of an exact officia
 The idea is not new, and the pieces exist:
 
 - [ls-exit](https://www.npmjs.com/package/ls-exit) and [ls-sunset-audit](https://github.com/Antigravity-Comp/ls-sunset-audit) scan your own code for Lemon Squeezy.
+- [Paddle](https://developer.paddle.com/.well-known/skills/paddle-migrate-lemon-squeezy/SKILL.md), [Polar](https://github.com/polarsource/agent-toolkit), [Creem](https://creem.io/MIGRATE-LEMONSQUEEZY.md) and [Kelviq](https://github.com/kelviq/agent-toolkit) each publish an AI skill for leaving Lemon Squeezy. Each one leads to its own product. If you have chosen Paddle or Polar, read theirs too: they go deeper on their own side.
+- `squeezyexit-audit` is a neutral skill, but it only reports. It does not change code.
 - In November 2026, one account [opened 30 GitHub issues](https://github.com/wevote/WeVoteServer/issues/3329) warning projects about a Google API shutdown.
 - [Another product called Sunset Radar](https://www.producthunt.com/products/sunset-radar) launched in 2025 as a feed of end-of-life dates. This project is not related to it.
 
-Searches on 27 December 2026 found no public, ranked list of companies with a line of code behind each row. Private tools could not be checked.
+Searches on 27 December 2026 found no public, ranked list of companies with a line of code behind each row. They also found no neutral skill that goes past the audit into code changes, tests and approvals. Private tools could not be checked.
 
 ## Limits
 
@@ -154,7 +187,15 @@ Searches on 27 December 2026 found no public, ranked list of companies with a li
 |---|---|
 | `scanner/` | The five scan steps, detection rules and tests |
 | `web/` | The website (React and TypeScript) |
+| `skills/` | The switching skill, its scripts and their tests |
+| `video/` | The launch film, made in code |
 | `data/` | The list, the review decisions and the check results |
 | `research_notes/`, `reports/` | Research behind the choice of target |
+
+## Credits
+
+Music in the film: "Floating Cities" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0, https://creativecommons.org/licenses/by/4.0/. It was shortened and faded.
+
+The files in `skills/` are under the [MIT license](skills/LICENSE).
 
 Built with Claude Code.

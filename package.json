@@ -13,7 +13,7 @@
     "sites": "node scanner/3-sites.ts",
     "rank": "node scanner/4-rank.ts",
     "verify": "node scanner/5-check.ts",
-    "test": "node --test \"scanner/tests/*.test.ts\"",
+    "test": "node --test \"scanner/tests/*.test.ts\" \"skills/tests/*.test.mjs\"",
     "dev": "vite",
     "check": "tsc",
     "build": "tsc && vite build && vite build --ssr src/prerender.tsx && node scripts/prerender.ts",
@@ -30,6 +30,7 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.4.0",
+    "marked": "^18.4.4",
     "typescript": "^7.1.2",
     "vite": "^8.4.6"
   }

@@ -1,5 +1,6 @@
-import { useState, type ReactNode } from "react";
-import type { SignalId } from "./data.ts";
+import { useState } from "react";
+import { FIXES } from "./fixes.ts";
+import { Icon } from "./Icon.tsx";
 import { Horizon, Out, Shell } from "./Shell.tsx";
 
 const LS = "https://docs.lemonsqueezy.com/migration";
@@ -11,37 +12,11 @@ const Eng = () => <span className="who eng">Engineer</span>;
 const Team = () => <span className="who team">Product or operations</span>;
 
 const SEARCH = `git grep -nIiE "lemon[ _-]?squeezy|lmsqueezy"`;
-const LICENSE = `// Before: the address is fixed inside an app that is already on customers' computers.
-const LICENSE_API = "https://api.lemonsqueezy.com/v1/licenses";
+const ADD = `npx skills add https://sunset-radar-lake.vercel.app`;
+const INSTALL = `Claude Code:      .claude/skills/leave-lemon-squeezy/SKILL.md
+Most other tools: .agents/skills/leave-lemon-squeezy/SKILL.md`;
 
-// After: your own domain. You can change what sits behind it without another release.
-const LICENSE_API = "https://licenses.yourproduct.com/v1/licenses";`;
-const CHECKOUT = `const session = await stripe.checkout.sessions.create({
-  mode: "subscription",
-  line_items: [{ price: PRICE_ID, quantity: 1 }],
-  managed_payments: { enabled: true }, // Stripe acts as the seller and handles sales tax
-  client_reference_id: user.id,        // replaces Lemon Squeezy's checkout custom data
-  success_url: "https://yourproduct.com/thanks",
-});`;
-const PROMPT = `Read this repository and write a plan to move it off Lemon Squeezy, which stops processing payments on 31 March 2027. Do not change any code yet.
-
-1. List every place that uses Lemon Squeezy, with file and line. Search for "lemonsqueezy", "lemon squeezy", "lemon_squeezy" and "lmsqueezy" in any letter case. Include tests, environment files, docs and emails.
-2. Sort them into: license checks, webhooks, subscription calls, checkout creation, overlay script, plain links, settings.
-3. For license checks, say whether the call ships inside something customers install. If it does, put it first in the plan.
-4. For webhooks, list each event we handle and what our code does when it arrives. Say what happens if the same event arrives twice.
-5. List the Lemon Squeezy IDs we store in our database and what depends on them.
-6. Propose small pull requests in a safe order. New sales move first. Existing subscriptions keep working on Lemon Squeezy until each one has moved.
-7. Mark each step as safe for a product person to prepare, or as needing an engineer. Anything that touches money, access or license checks needs an engineer.
-8. List the questions only a person can answer, such as our business country and which provider we chose.
-
-Read the provider's current docs before naming any API field. Never ask me to paste a live key into this chat.`;
-
-const parts: [string, string][] = [["dates", "Dates, worked backwards"], ["find", "Find it in your code"], ["choose", "Choose where to go"], ["change", "Change the code"], ["who", "Who can do what"], ["switch", "Switch without double charging"], ["prompt", "Prompt for a coding agent"], ["done", "Before you call it done"]];
-
-/** ids: the kinds of change on the ranked list that this part fixes. The list links here. */
-function Change({ title, who, ids, children }: { title: string; who: ReactNode; ids: SignalId[]; children: ReactNode }) {
-  return <>{ids.map((id) => <span key={id} id={`fix-${id}`} className="anchor" />)}<h3>{title}</h3><p>{who}</p>{children}</>;
-}
+const parts: [string, string][] = [["dates", "Dates, worked backwards"], ["find", "Find it in your code"], ["choose", "Choose where to go"], ["change", "Change the code"], ["ai", "Give it to your AI"], ["who", "Who can do what"], ["switch", "Switch without double charging"], ["done", "Before you call it done"]];
 
 export default function Guide() {
   return (
@@ -72,12 +47,13 @@ export default function Guide() {
             <h2>Find it in your code</h2>
             <p>Run this in your repository. It lists each file and line.</p>
             <Block text={SEARCH} label="Copy" />
+            <p><b>If your store has its own domain,</b> such as store.yourproduct.com, search for that too. Those links do not contain the name Lemon Squeezy.</p>
             <p>For a fuller report, there is a free third-party tool, <Out href="https://www.npmjs.com/package/ls-exit"><code>ls-exit</code></Out>. It also reads built apps and old release tags. We have read its description but not tested it.</p>
             <p>Then look where code search cannot see:</p>
             <ul>
               <li>Versions of your app that customers already have installed.</li>
               <li>Settings in your hosting account, and automations in tools such as Zapier.</li>
-              <li>Buy links in emails, help pages, app store pages and videos. <Out href={LS}>None of them redirect by themselves.</Out></li>
+              <li>Buy links in emails, help pages, app store pages and videos. <Out href={LS}>None of them redirect by themselves.</Out> <a href="/guide/buy-links/">How to replace them.</a></li>
             </ul>
           </section>
 
@@ -94,46 +70,27 @@ export default function Guide() {
                 <tr><th scope="row"><Out href="https://docs.dodopayments.com/migrate-to-dodo.md">Dodo Payments</Out></th><td>Included. The tool moves keys</td><td>Not moved by the tool. Separate process</td><td>Not checked here</td><td><Out href="https://dodopayments.com/pricing">4% + 40¢</Out>, with extra charges in some cases</td></tr>
               </tbody>
             </table></div>
-            <p>PayPal subscriptions <Out href={LS}>cannot be moved to anyone</Out>. Those customers have to subscribe again. If you still offer PayPal at checkout, turn it off now so the group stops growing.</p>
+            <p><b>PayPal customers need help from you.</b> Their payment method <Out href={`${LS}/guide/eligibility`}>cannot move</Out>. With Stripe and Paddle they have to subscribe again. <Out href="https://polar.sh/docs/migrate-lemon-squeezy.md">Polar</Out> moves the subscription, then asks them for a new way to pay. If you still offer PayPal at checkout, turn it off now so the group stops growing.</p>
           </section>
 
           <section id="change">
             <h2>Change the code</h2>
-            <p>Do only the parts your search found. They are in order of how much time they need.</p>
-            <Change ids={["license"]} title="License checks" who={<><Eng /> writes it. Start this first.</>}>
-              <p>Move the check to an address you own, and release that update early. Behind the address, keep the same keys, activation limits and activation IDs. Lemon Squeezy says that if your service <Out href={`${LS}/digital-fulfillment`}>matches its License API</Out>, the app only needs a new base address.</p>
-              <Block text={LICENSE} />
-              <p>Decide what happens when the check fails. An app that locks people out because a server is gone will lock out everyone who has not updated.</p>
-            </Change>
-            <Change ids={["webhook"]} title="Webhooks" who={<><Eng /> writes it and approves it.</>}>
-              <p>Add a second handler. Keep the Lemon Squeezy one running until the last subscription has moved. The matches are close, not exact.</p>
-              <div className="scroll"><table>
-                <thead><tr><th scope="col">Lemon Squeezy</th><th scope="col">Stripe</th><th scope="col">Paddle</th></tr></thead>
-                <tbody>
-                  <tr><td><code>order_created</code></td><td><code>checkout.session.completed</code>, then check the payment status</td><td><code>transaction.completed</code></td></tr>
-                  <tr><td><code>subscription_payment_success</code></td><td><code>invoice.paid</code></td><td><code>transaction.completed</code></td></tr>
-                  <tr><td><code>subscription_payment_failed</code></td><td><code>invoice.payment_failed</code></td><td><code>transaction.payment_failed</code></td></tr>
-                  <tr><td><code>subscription_updated</code></td><td><code>customer.subscription.updated</code></td><td><code>subscription.updated</code></td></tr>
-                  <tr><td><code>subscription_expired</code></td><td><code>customer.subscription.deleted</code></td><td><code>subscription.canceled</code></td></tr>
-                </tbody>
-              </table></div>
-              <p>Sources: <Out href={`${LS}/guide/go-live`}>Lemon Squeezy</Out> and <Out href="https://developer.paddle.com/migrate/other-platforms/lemon-squeezy/data-and-workflow-mapping.md">Paddle</Out>. Two traps:</p>
-              <ul>
-                <li><b>Expired does not always mean lost.</b> When a subscription moves to Stripe, Lemon Squeezy <Out href={`${LS}/digital-fulfillment`}>may report it as expired</Out>. Check for <code>subscription_migrated</code> before you remove access.</li>
-                <li><b>The same event can arrive twice.</b> Save the event ID and skip repeats, or a customer may get two keys.</li>
-              </ul>
-            </Change>
-            <Change ids={["subscription"]} title="Subscription calls" who={<><Eng /></>}>
-              <p>Keep the Lemon Squeezy and new IDs in separate columns. Add a column that says who bills this customer. Send plan changes and cancellations to that provider only.</p>
-            </Change>
-            <Change ids={["api", "sdk", "config"]} title="Creating a checkout" who={<><Eng /> changes the call. <Team /> tests it.</>}>
-              <p>This is the Stripe version. <Out href="https://docs.stripe.com/payments/managed-payments/update-checkout.md">Stripe asks for</Out> API version <code>2025-03-31.basil</code> or later.</p>
-              <Block text={CHECKOUT} />
-              <p>In the same change, remove the Lemon Squeezy library and replace its keys and IDs in your settings with the new provider's.</p>
-            </Change>
-            <Change ids={["link", "overlay"]} title="Buy links and the pop-up checkout" who={<><Team /> can prepare it. <Eng /> approves the merge.</>}>
-              <p>Remove <code>lemon.js</code> and the <code>lemonsqueezy-button</code> class. Replace each link with the new one. Put the links in one file so the next change is one edit.</p>
-            </Change>
+            <p>Open only the fixes your search found. They are in order of how much time they need. Each one has the steps, working code, mistakes to avoid and tests.</p>
+            <ol className="fixes">{FIXES.map((f) => <li key={f.slug}>{f.ids.map((id) => <span key={id} id={`fix-${id}`} className="anchor" />)}<a href={`/guide/${f.slug}/`}><b>{f.title}</b><span>{f.covers}</span><span className="doer">{f.who}</span></a></li>)}</ol>
+          </section>
+
+          <section id="ai">
+            <h2>Give it to your AI</h2>
+            <p>The same five fixes come in a form that coding tools can use. They plan first, change one part at a time, and stop before anything that touches money or customers.</p>
+            <div className="ways">
+              <div><h3>One file</h3><p>Works with any AI tool. Attach it, then ask for a plan.</p><a className="btn" href="/ai/leave-lemon-squeezy.md" download><Icon name="download" />Download the .md file</a></div>
+              <div><h3>A skill</h3><p>For Claude Code, Codex, Cursor and other tools that read skills. It also has a script that finds the code and a small license server to start from.</p><a className="btn quiet" href="/ai/leave-lemon-squeezy-skill.zip" download><Icon name="download" />Download the skill (.zip)</a></div>
+            </div>
+            <p><b>To install the skill,</b> run this in your project. It needs Node 22.20 or newer, and it uses a <Out href="https://github.com/vercel-labs/skills">free installer</Out> that puts the files where your tool looks for them.</p>
+            <Block text={ADD} label="Copy" />
+            <p>Or unzip the download yourself, so that one of these files exists:</p>
+            <Block text={INSTALL} />
+            <p>Then ask your tool to “plan our move off Lemon Squeezy”. Read the files before you use them, as you would with any code from the internet. No live keys are needed for the plan.</p>
           </section>
 
           <section id="who">
@@ -163,12 +120,6 @@ export default function Guide() {
               <li>Export everything you may need for tax, then remove the old code and delete the old API key.</li>
             </ol>
             <p><b>One step cannot be undone.</b> On the Stripe route, starting the subscription migration <Out href={`${LS}/guide/subscriptions`}>blocks new Lemon Squeezy orders made through the API</Out>. Do step 3 fully before it.</p>
-          </section>
-
-          <section id="prompt">
-            <h2>Prompt for a coding agent</h2>
-            <p>Works in Claude Code, Codex, Cursor or a similar tool. It asks for a plan only. Read the plan before any code changes.</p>
-            <Block text={PROMPT} label="Copy prompt" />
           </section>
 
           <section id="done">

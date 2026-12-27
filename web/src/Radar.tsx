@@ -3,6 +3,7 @@ import { countryName, has, leads, longDate, opening, SECTORS, SIGNALS, signal, U
 import { Hero } from "./Hero.tsx";
 import { Icon } from "./Icon.tsx";
 import { Horizon, Out, Shell } from "./Shell.tsx";
+import { fixFor } from "./fixes.ts";
 
 const PAGE = 20;
 type Key = "sector" | "change" | "proof" | "work" | "country";
@@ -80,7 +81,7 @@ function Team({ l }: { l: Lead }) {
       <div className="stack">
         {l.signals.map((s, i) => { const e = s.evidence[0]; return (
           <More key={s.id} open={i === 0} title={signal(s.id).plain}>
-            <p>{signal(s.id).breaks} <a href={`/guide/#fix-${s.id}`}>How to fix it</a>.</p>
+            <p>{signal(s.id).breaks} <a href={fixFor(s.id)}>How to fix it</a>.</p>
             <Out href={e.url} className="code"><span className="path">{e.path}<em>:{e.line}</em></span><code>{e.code}</code></Out>
             <p className="tech">{signal(s.id).label}, found in {s.files === 1 ? "1 file" : `${s.files} files`}.</p>
           </More>
