@@ -1,12 +1,12 @@
 # Sunset Radar
 
-[![A 29-second film: when a service shuts down, Sunset Radar finds the teams still using it, shows the line of code as proof, and explains how to switch.](video/launch.webp)](video/launch.mp4)
+[![A 29-second film: when a service shuts down, Sunset Radar finds the teams still using it, shows the line of code as proof, and explains how to switch.](video/launch.webp)](https://sunset-radar-lake.vercel.app/launch.mp4)
 
 **When a service shuts down, who still uses it?** Sunset Radar reads public GitHub code, finds the teams that have to switch, shows the exact line of code as proof, and explains how to do it.
 
 The first service it covers is **Lemon Squeezy**, which small software companies use to sell online. It [stops processing payments on 31 March 2027](https://docs.lemonsqueezy.com/migration) and says no extensions will be given. The same steps work for other services, but no other one has been added yet.
 
-**Live site:** https://sunset-radar-lake.vercel.app · **[Watch the film with sound](video/launch.mp4)**
+**Live site:** https://sunset-radar-lake.vercel.app · **[Watch the film with sound](https://sunset-radar-lake.vercel.app/launch.mp4)**
 
 This is an independent project. It is not connected to Lemon Squeezy, Stripe, LightSprint or any organisation on the list.
 

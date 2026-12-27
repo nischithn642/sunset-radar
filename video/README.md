@@ -2,7 +2,7 @@
 
 29 seconds, 1920 × 1080, made in code with [HyperFrames](https://github.com/heygen-com/hyperframes) and GSAP. No image or video generator was used.
 
-- `launch.mp4` is the film with sound. `launch.webp` is the silent, smaller version shown in the main README.
+- `launch.mp4` is the film with sound. `launch.webp` is the silent, smaller version shown in the main README. A click on it opens the film on the live site, because GitHub does not play a video file of this size.
 - `index.html` holds the scenes, `assets/film.js` the timing, and `assets/sun.js` the light, which is drawn by the graphics card.
 - `make-data.mjs` copies the numbers and code lines from `data/leads.json`, so the film shows real results only.
 - The website panels are photographs of the real site.

@@ -46,3 +46,4 @@ const list = files().map((f) => f.slice(DIR.length + 1)), about = /^description:
 for (const f of list) { const to = `dist/.well-known/skills/leave-lemon-squeezy/${f}`; mkdirSync(dirname(to), { recursive: true }); copyFileSync(`${DIR}/${f}`, to); }
 writeFileSync("dist/.well-known/skills/index.json", JSON.stringify({ skills: [{ name: "leave-lemon-squeezy", description: about, files: list }] }));
 copyFileSync("data/leads.csv", "dist/leads.csv");
+copyFileSync("video/launch.mp4", "dist/launch.mp4"); // The README links here: GitHub does not play a video file of this size.
